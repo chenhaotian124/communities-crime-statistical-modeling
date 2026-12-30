@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>社区暴力犯罪率统计分析</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+
+<style>
+html { background: #fff; color: #111; }
+body { width: auto; max-width: 1160px; margin: 0 auto; padding: 36px 36px 70px; font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 15px; line-height: 1.75; color: #111; }
+h1,h2,h3,h4 { line-height: 1.45; color: #000; }
+h1 { font-size: 2.1em; margin: 0 0 28px; text-align: center; }
+h2 { font-size: 1.55em; border-bottom: 1px solid #ccc; padding-bottom: 9px; margin-top: 1.8em; }
+h3 { font-size: 1.2em; margin-top: 1.5em; }
+.cell { margin: 0 0 18px; min-width: 0; }
+.cell.code { border-left: 3px solid #d0d0d0; padding-left: 14px; margin: 18px 0 24px; }
+.cell.code > .sourceCode { background: #f6f6f6; border: 1px solid #dedede; border-radius: 5px; padding: 12px 14px; }
+pre { line-height: 1.45; font-size: 13px; overflow-x: auto; white-space: pre; }
+code { font-family: Consolas, "Cascadia Mono", monospace; }
+.output { overflow-x: auto; margin: 12px 0; max-width: 100%; }
+table { width: auto; max-width: 100%; min-width: 45%; display: table; border-collapse: collapse; margin: 15px auto; font-size: 13px; }
+th,td { border: 1px solid #d9d9d9; padding: 6px 10px; vertical-align: top; }
+th { background: #f3f3f3; color: #000; font-weight: 600; }
+tr:nth-child(even) td { background: #fafafa; }
+img { display: block; max-width: 100%; height: auto; margin: 12px auto; }
+figure { margin: 16px auto; }
+figcaption { font-size: 13px; color: #111; text-align: center; }
+@media(max-width: 700px) { body { padding: 16px; font-size: 14px; } h1 { font-size: 1.6em; } .cell.markdown { overflow-x: auto; } }
+@media print {
+  body { max-width: none; padding: 0; }
+  .cell.code { border-left: none; padding-left: 0; }
+  .cell.code > .sourceCode { background: #fff; }
+  table, figure, img { break-inside: avoid; }
+  .output:has(table.print-shrink), .output:has(table.print-shrink-xl) { overflow: visible !important; }
+  table.print-shrink { width: 100% !important; max-width: 100% !important; min-width: 0 !important; font-size: 9.5px !important; }
+  table.print-shrink th, table.print-shrink td { padding: 3px 4px !important; word-break: break-word; overflow-wrap: anywhere; }
+  table.print-shrink-xl { width: 100% !important; max-width: 100% !important; min-width: 0 !important; font-size: 8px !important; }
+  table.print-shrink-xl th, table.print-shrink-xl td { padding: 2px 3px !important; word-break: break-word; overflow-wrap: anywhere; }
+}
+</style>
+</head>
+<body class="">
+
+<div id="b18259ee" class="cell markdown">
+<h1 id="多源高维社会经济特征下的社区暴力犯罪率统计建模特征稳定性与跨州验证">多源高维社会经济特征下的社区暴力犯罪率统计建模、特征稳定性与跨州验证</h1>
+<h2 id="研究背景与目标">研究背景与目标</h2>
+<p>社区暴力犯罪率可能与人口、住房、经济状况及警务调查信息等多维社会经济特征相关。考虑到变量间存在较强的相关性，以及部分警务指标存在大量缺失，本研究基于历史社区数据，开展数据质量分析、正则化回归建模和模型泛化性能评价，并进一步分析特征选择的稳定性及数据结构。具体研究目标包括：</p>
+<ol><li><strong>回归预测：</strong>评估数据缺失及多重共线性对回归建模的影响，比较普通线性回归与正则化回归的预测性能。</li><li><strong>模型解释与稳定性：</strong>分析不同模型的特征选择结果及其在重抽样条件下的稳定性，并比较随机交叉验证与跨州分组验证的结果。</li><li><strong>拓展分析：</strong>采用主成分分析（PCA）、聚类特征融合及二分类建模，分析高维数据的结构特征以及相关方法对预测性能的影响。</li></ol>
+<p><strong>数据来源：</strong> UCI Machine Learning Repository 的
+<em>Communities and Crime</em> 数据集，整合 1990 年人口普查、1990 年
+LEMAS 警务调查和 1995 年 FBI 统一犯罪报告。共有 1,994 个社区、46
+个州，原始数据含 128 列，其中 5 列为标识/分组字段，122
+列为候选预测特征，1 列为目标变量
+<code>ViolentCrimesPerPop</code>。数值型特征及目标在该数据集中已作归一化处理。</p>
+<p><strong>分析思路：</strong>
+先检查数据完整性和特征分布，再诊断共线性，比较
+OLS、Ridge、Lasso、ElasticNet、PCR 和 Huber
+回归；通过交叉验证、Bootstrap
+和残差分析评价模型，最后开展降维、聚类及基于历史样本阈值的二分类探索。</p>
+<p><br></p>
+</div>
+<div id="f104b45b" class="cell markdown">
+<h2 id="1-环境配置与随机种子固定">1. 环境配置与随机种子固定</h2>
+</div>
+<div id="e538e999" class="cell code" data-execution_count="1">
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Image, display</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.compose <span class="im">import</span> ColumnTransformer</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.impute <span class="im">import</span> SimpleImputer</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression, Ridge, Lasso, ElasticNet, HuberRegressor, LogisticRegression</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> mean_squared_error, mean_absolute_error, r2_score, roc_auc_score</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> KFold, GroupKFold, StratifiedKFold</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.naive_bayes <span class="im">import</span> GaussianNB</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> Pipeline</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>SEED <span class="op">=</span> <span class="dv">42</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>np.random.seed(SEED)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>plt.rcParams[<span class="st">"font.sans-serif"</span>] <span class="op">=</span> [<span class="st">"PingFang SC"</span>, <span class="st">"Heiti SC"</span>, <span class="st">"Songti SC"</span>, <span class="st">"Arial Unicode MS"</span>, <span class="st">"DejaVu Sans"</span>]</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>plt.rcParams[<span class="st">"axes.unicode_minus"</span>] <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>DATA_DIR <span class="op">=</span> <span class="st">"data"</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>FIG_DIR <span class="op">=</span> <span class="st">"figures"</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Environment initialized. Global SEED = </span><span class="sc">{</span>SEED<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>Environment initialized. Global SEED = 42
+</code></pre>
+</div>
+</div>
+<div id="a5c1a9ac" class="cell markdown">
+<p>实验将随机种子固定为 42，以提高相同运行环境下实验结果的可复现性。原始数据、实验结果及图表分别从项目目录 <code>data/</code> 和 <code>figures/</code> 中读取。</p>
+</div>
+<div id="839bb85d" class="cell markdown">
+<h2 id="2-多源数据读取质量审计与缺失机制检验">2.
+多源数据读取、质量审计与缺失机制检验</h2>
+<p>本节首先分析数据规模、变量构成及代表性特征的分布情况，进一步检验 LEMAS 警务调查指标的缺失模式。若数据缺失与已观测特征相关，仅保留完整样本可能引入选择偏差；直接以零填补缺失值也可能混淆真实零值与缺失状态。因此，有必要对数据质量及缺失机制进行诊断，为后续特征组合和模型构建提供依据。</p>
+</div>
+<div id="81a8bb97" class="cell code" data-execution_count="2">
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>cols <span class="op">=</span> []</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="ss">f"</span><span class="sc">{</span>DATA_DIR<span class="sc">}</span><span class="ss">/communities.names"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> f:</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        m <span class="op">=</span> re.match(<span class="vs">r"@attribute\s+(\S+)\s+"</span>, line.strip())</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> m:</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>            cols.append(m.group(<span class="dv">1</span>))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>DATA_DIR<span class="sc">}</span><span class="ss">/communities.data"</span>, header<span class="op">=</span><span class="va">None</span>, names<span class="op">=</span>cols, na_values<span class="op">=</span><span class="st">"?"</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>meta_cols <span class="op">=</span> [<span class="st">"state"</span>, <span class="st">"county"</span>, <span class="st">"community"</span>, <span class="st">"communityname"</span>, <span class="st">"fold"</span>]</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>target_col <span class="op">=</span> <span class="st">"ViolentCrimesPerPop"</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>pred_cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> cols <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> meta_cols <span class="op">+</span> [target_col]]</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>lemas_missing_cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> pred_cols <span class="cf">if</span> df[c].isna().<span class="bu">sum</span>() <span class="op">&gt;</span> <span class="dv">100</span>]</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>pure_census_cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> pred_cols <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> lemas_missing_cols <span class="kw">and</span> c <span class="op">!=</span> <span class="st">"LemasPctOfficDrugUn"</span>]</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>has_lemas <span class="op">=</span> (df[lemas_missing_cols].isna().<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">==</span> <span class="dv">0</span>).astype(<span class="bu">int</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"has_lemas_survey"</span>] <span class="op">=</span> has_lemas</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"样本量 n = </span><span class="sc">{</span>df<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">, 原始字段数 = </span><span class="sc">{</span><span class="bu">len</span>(cols)<span class="sc">}</span><span class="ss"> (标识变量 5 列 + 预测特征 122 列 + 目标变量 1 列)"</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"完全重复行: </span><span class="sc">{</span>df<span class="sc">.</span>duplicated()<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">, 覆盖美国州数: </span><span class="sc">{</span>df[<span class="st">'state'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"LEMAS 块状同步缺失列数: </span><span class="sc">{</span><span class="bu">len</span>(lemas_missing_cols)<span class="sc">}</span><span class="ss"> (每列均精确缺失 1,675 行, 缺失率 84.00%)"</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"纯人口普查特征列数: </span><span class="sc">{</span><span class="bu">len</span>(pure_census_cols)<span class="sc">}</span><span class="ss"> (仅 OtherPerCap 缺失 1 行)"</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"条件分布核验: 当 LEMAS 缺失时, LemasPctOfficDrugUn 非零行数为 </span><span class="sc">{</span>(df.loc[has_lemas<span class="op">==</span><span class="dv">0</span>, <span class="st">'LemasPctOfficDrugUn'</span>]<span class="op">&gt;</span><span class="dv">0</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> (提示零值中可能包含缺失编码信息，不宜直接视为真实零值)"</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"state"</span>, <span class="st">"communityname"</span>, <span class="st">"population"</span>, <span class="st">"medIncome"</span>, <span class="st">"PctKids2Par"</span>, <span class="st">"PctIlleg"</span>, <span class="st">"LemasPctOfficDrugUn"</span>, target_col]].head()</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>样本量 n = 1994, 原始字段数 = 128 (标识变量 5 列 + 预测特征 122 列 + 目标变量 1 列)
+完全重复行: 0, 覆盖美国州数: 46
+LEMAS 块状同步缺失列数: 22 (每列均精确缺失 1,675 行, 缺失率 84.00%)
+纯人口普查特征列数: 99 (仅 OtherPerCap 缺失 1 行)
+条件分布核验: 当 LEMAS 缺失时, LemasPctOfficDrugUn 非零行数为 0 (提示零值中可能包含缺失编码信息，不宜直接视为真实零值)
+</code></pre>
+</div>
+<div class="output execute_result" data-execution_count="2">
+<div>
+<style scoped="">
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="print-shrink dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>state</th>
+      <th>communityname</th>
+      <th>population</th>
+      <th>medIncome</th>
+      <th>PctKids2Par</th>
+      <th>PctIlleg</th>
+      <th>LemasPctOfficDrugUn</th>
+      <th>ViolentCrimesPerPop</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>8</td>
+      <td>Lakewoodcity</td>
+      <td>0.1900</td>
+      <td>0.3700</td>
+      <td>0.5900</td>
+      <td>0.1400</td>
+      <td>0.3200</td>
+      <td>0.2000</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>53</td>
+      <td>Tukwilacity</td>
+      <td>0.0000</td>
+      <td>0.3100</td>
+      <td>0.4700</td>
+      <td>0.2400</td>
+      <td>0.0000</td>
+      <td>0.6700</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>24</td>
+      <td>Aberdeentown</td>
+      <td>0.0000</td>
+      <td>0.3000</td>
+      <td>0.4400</td>
+      <td>0.4600</td>
+      <td>0.0000</td>
+      <td>0.4300</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>34</td>
+      <td>Willingborotownship</td>
+      <td>0.0400</td>
+      <td>0.5800</td>
+      <td>0.5400</td>
+      <td>0.3300</td>
+      <td>0.0000</td>
+      <td>0.1200</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>42</td>
+      <td>Bethlehemtownship</td>
+      <td>0.0100</td>
+      <td>0.5000</td>
+      <td>0.9100</td>
+      <td>0.0600</td>
+      <td>0.0000</td>
+      <td>0.0300</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="fc6d8e83" class="cell markdown">
+<h3 id="21-数据概况与输入特征分布">2.1 数据概况与输入特征分布</h3>
+<p>数据以社区为观测单位，原始数据集包含 128 个字段，其中 5 个为标识或分组字段、122 个为候选预测特征、1 个为目标变量。标识及分组字段不作为普通连续预测特征。新增调查可用性指示变量 <code>has_lemas_survey</code> 后，处理后的数据表共有 129 列。</p>
+<p><strong>表 2-A　代表性连续变量与目标变量的描述性统计</strong></p>
+<table>
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>变量</th>
+<th>有效样本</th>
+<th>缺失数</th>
+<th>均值</th>
+<th>标准差</th>
+<th>Q1</th>
+<th>中位数</th>
+<th>Q3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>人口规模（<code>population</code>）</td>
+<td>1994</td>
+<td>0</td>
+<td>0.0576</td>
+<td>0.1269</td>
+<td>0.0100</td>
+<td>0.0200</td>
+<td>0.0500</td>
+</tr>
+<tr class="even">
+<td>家庭收入中位数（<code>medIncome</code>）</td>
+<td>1994</td>
+<td>0</td>
+<td>0.3611</td>
+<td>0.2094</td>
+<td>0.2000</td>
+<td>0.3200</td>
+<td>0.4900</td>
+</tr>
+<tr class="odd">
+<td>租金中位数（<code>MedRent</code>）</td>
+<td>1994</td>
+<td>0</td>
+<td>0.3841</td>
+<td>0.2134</td>
+<td>0.2100</td>
+<td>0.3400</td>
+<td>0.5300</td>
+</tr>
+<tr class="even">
+<td>人口密度（<code>PopDens</code>）</td>
+<td>1994</td>
+<td>0</td>
+<td>0.2329</td>
+<td>0.2031</td>
+<td>0.1000</td>
+<td>0.1700</td>
+<td>0.2800</td>
+</tr>
+<tr class="odd">
+<td>目标：暴力犯罪率（<code>ViolentCrimesPerPop</code>）</td>
+<td>1994</td>
+<td>0</td>
+<td>0.2380</td>
+<td>0.2330</td>
+<td>0.0700</td>
+<td>0.1500</td>
+<td>0.3300</td>
+</tr>
+</tbody>
+</table>
+<p><img src="assets/img_01.png" alt="代表性输入特征的归一化分布，虚线为中位数，实线为均值"></p>
+<p><em>图 2-A　代表性输入特征的归一化分布（横坐标为归一化数值，不代表原始人口数、货币金额或人口密度）。</em></p>
+<p>人口规模的均值为 0.0576，高于中位数 0.0200，且分布集中于较低数值区间，呈右偏特征。人口密度同样呈不对称分布，收入和租金指标的分布则相对分散。目标变量的均值为 0.2380，中位数为 0.1500，结合其分布图可观察到右偏现象。虽然上述变量均已归一化至 [0, 1] 区间，其离散程度仍存在差异。因此，在后续相关模型的训练折内进行标准化，以提高特征在正则化及距离计算中的尺度可比性。</p>
+</div>
+<div id="2fcf935f" class="cell code" data-execution_count="3">
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 缺失机制非参数假设检验（双侧 Mann-Whitney U 检验与 Cohen's d 效应量）</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="ss">f"</span><span class="sc">{</span>DATA_DIR<span class="sc">}</span><span class="ss">/audit_summary.json"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    audit <span class="op">=</span> json.load(f)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>miss_test_df <span class="op">=</span> pd.DataFrame(audit[<span class="st">"missing_tests"</span>])</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"表 2-1: LEMAS 观测组 (n = 319) 与缺失组 (n = 1,675) 分布差异检验"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>display(miss_test_df[[<span class="st">"variable"</span>, <span class="st">"observed_median"</span>, <span class="st">"missing_median"</span>, <span class="st">"observed_mean"</span>, <span class="st">"missing_mean"</span>, <span class="st">"mannwhitney_p"</span>, <span class="st">"cohen_d"</span>]])</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>FIG_DIR<span class="sc">}</span><span class="ss">/fig1_missing_mechanism_target.png"</span>, width<span class="op">=</span><span class="dv">950</span>))</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>表 2-1: LEMAS 观测组 (n = 319) 与缺失组 (n = 1,675) 分布差异检验
+</code></pre>
+</div>
+<div class="output display_data">
+<div>
+<style scoped="">
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="print-shrink dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>variable</th>
+      <th>observed_median</th>
+      <th>missing_median</th>
+      <th>observed_mean</th>
+      <th>missing_mean</th>
+      <th>mannwhitney_p</th>
+      <th>cohen_d</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>population</td>
+      <td>0.1400</td>
+      <td>0.0200</td>
+      <td>0.2293</td>
+      <td>0.0249</td>
+      <td>2.262e-149</td>
+      <td>1.1770</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>numbUrban</td>
+      <td>0.1500</td>
+      <td>0.0200</td>
+      <td>0.2412</td>
+      <td>0.0303</td>
+      <td>1.129e-152</td>
+      <td>1.2290</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>ViolentCrimesPerPop</td>
+      <td>0.3900</td>
+      <td>0.1300</td>
+      <td>0.4412</td>
+      <td>0.1993</td>
+      <td>2.059e-58</td>
+      <td>1.0000</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>medIncome</td>
+      <td>0.2600</td>
+      <td>0.3300</td>
+      <td>0.3051</td>
+      <td>0.3718</td>
+      <td>1.206e-05</td>
+      <td>-0.3540</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>PctPopUnderPov</td>
+      <td>0.4000</td>
+      <td>0.2100</td>
+      <td>0.3952</td>
+      <td>0.2855</td>
+      <td>5.808e-22</td>
+      <td>0.5110</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>PctKids2Par</td>
+      <td>0.4800</td>
+      <td>0.6700</td>
+      <td>0.4661</td>
+      <td>0.6501</td>
+      <td>2.740e-44</td>
+      <td>-0.9230</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>PopDens</td>
+      <td>0.2600</td>
+      <td>0.1600</td>
+      <td>0.3533</td>
+      <td>0.2099</td>
+      <td>1.429e-32</td>
+      <td>0.6480</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="output display_data">
+<p><img src="assets/img_02.png" width="950"></p>
+</div>
+</div>
+<div id="65e01faa" class="cell markdown">
+<h3 id="22-缺失机制的结果分析">2.2 缺失机制的结果分析</h3>
+<p>22 个 LEMAS 警务变量存在同步缺失现象，缺失组包含 1,675 个样本（84.00%），完整组包含 319 个样本（16.00%）。完整组和缺失组的人口规模中位数分别为 0.14 和 0.02，目标变量中位数分别为 0.39 和 0.13。这些差异表明两组样本的特征分布存在差异，仅使用完整样本可能改变样本构成及其代表性。</p>
+<p>表 2-1 中 Mann–Whitney U 检验的 p 值采用 <code>audit_summary.json</code> 中记录的原始精度并以科学计数法呈现，下表进一步汇总各变量的核心对比指标：</p>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>变量</th>
+<th>完整组中位数</th>
+<th>缺失组中位数</th>
+<th>Cohen's d</th>
+<th>Mann–Whitney U 检验 p 值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>population</code></td>
+<td>0.14</td>
+<td>0.02</td>
+<td>1.177</td>
+<td>2.262e-149</td>
+</tr>
+<tr class="even">
+<td><code>numbUrban</code></td>
+<td>0.15</td>
+<td>0.02</td>
+<td>1.229</td>
+<td>1.129e-152</td>
+</tr>
+<tr class="odd">
+<td><code>ViolentCrimesPerPop</code></td>
+<td>0.39</td>
+<td>0.13</td>
+<td>1.000</td>
+<td>2.059e-58</td>
+</tr>
+<tr class="even">
+<td><code>medIncome</code></td>
+<td>0.26</td>
+<td>0.33</td>
+<td>-0.354</td>
+<td>1.206e-05</td>
+</tr>
+<tr class="odd">
+<td><code>PctPopUnderPov</code></td>
+<td>0.40</td>
+<td>0.21</td>
+<td>0.511</td>
+<td>5.808e-22</td>
+</tr>
+<tr class="even">
+<td><code>PctKids2Par</code></td>
+<td>0.48</td>
+<td>0.67</td>
+<td>-0.923</td>
+<td>2.740e-44</td>
+</tr>
+<tr class="odd">
+<td><code>PopDens</code></td>
+<td>0.26</td>
+<td>0.16</td>
+<td>0.648</td>
+<td>1.429e-32</td>
+</tr>
+</tbody>
+</table>
+<p>人口规模和城市人口数的检验 p 值较小，且效应量较大；家庭收入中位数的 p 值约为 1.21×10⁻⁵。综合检验结果与效应量可知，调查缺失状态与部分已观测特征存在统计关联。因此，现有证据不支持完全随机缺失（MCAR）假设，但仍不足以进一步区分所有可能的缺失机制。</p>
+<p>此外，在 LEMAS 调查缺失的样本中，<code>LemasPctOfficDrugUn</code> 未出现非零记录，提示该变量的零值可能包含缺失编码信息。由于现有记录不足以确定原始编码机制，应谨慎解释该变量的零值，不能直接认定为真实观测值或确认其生成方式。</p>
+<p>基于上述缺失特征，首先保留 99 个非警务普查特征，并以 <code>has_lemas_survey</code> 表征调查可用性。进一步通过第 5 节 A1–A4 特征组合实验评估警务信息及调查指示变量的预测贡献。</p>
+</div>
+<div id="61dc9e85" class="cell markdown">
+<h2 id="3-多重共线性与设计矩阵条件数诊断">3.
+多重共线性与设计矩阵条件数诊断</h2>
+<p>高维社会经济指标中，住房估值分位数、人口规模及城市人口数等指标可能存在较强相关性。为评估变量间的信息冗余及其对线性回归系数稳定性的影响，本节采用相关系数、方差膨胀因子（VIF）和设计矩阵条件数开展多重共线性诊断。</p>
+</div>
+<div id="512ae15e" class="cell code" data-execution_count="4">
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>vif_df <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>DATA_DIR<span class="sc">}</span><span class="ss">/vif_table.csv"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>mc <span class="op">=</span> audit[<span class="st">"multicollinearity"</span>]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"多重共线性诊断摘要 (p = 100):"</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  |r| &gt;= 0.95 特征对: </span><span class="sc">{</span>mc[<span class="st">'pairs_gt_095'</span>]<span class="sc">}</span><span class="ss"> 对 | |r| &gt;= 0.90: </span><span class="sc">{</span>mc[<span class="st">'pairs_gt_090'</span>]<span class="sc">}</span><span class="ss"> 对 | |r| &gt;= 0.80: </span><span class="sc">{</span>mc[<span class="st">'pairs_gt_080'</span>]<span class="sc">}</span><span class="ss"> 对"</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  VIF &gt; 10: </span><span class="sc">{</span>mc[<span class="st">'vif_gt_10'</span>]<span class="sc">}</span><span class="ss">/100 | VIF &gt; 50: </span><span class="sc">{</span>mc[<span class="st">'vif_gt_50'</span>]<span class="sc">}</span><span class="ss">/100 | VIF &gt; 100: </span><span class="sc">{</span>mc[<span class="st">'vif_gt_100'</span>]<span class="sc">}</span><span class="ss">/100 | 中位 VIF = </span><span class="sc">{</span>mc[<span class="st">'vif_median'</span>]<span class="sc">}</span><span class="ss"> | 最大 VIF = </span><span class="sc">{</span>mc[<span class="st">'vif_max'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  设计矩阵条件数 kappa(X) = </span><span class="sc">{</span>mc[<span class="st">'cond_num_X'</span>]<span class="sc">}</span><span class="ss">, 正规矩阵条件数 kappa(X^T X) = </span><span class="sc">{</span>mc[<span class="st">'cond_num_XtX'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>display(vif_df.head(<span class="dv">10</span>))</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>FIG_DIR<span class="sc">}</span><span class="ss">/fig2_multicollinearity_forensics.png"</span>, width<span class="op">=</span><span class="dv">950</span>))</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>多重共线性诊断摘要 (p = 100):
+  |r| &gt;= 0.95 特征对: 23 对 | |r| &gt;= 0.90: 49 对 | |r| &gt;= 0.80: 127 对
+  VIF &gt; 10: 65/100 | VIF &gt; 50: 30/100 | VIF &gt; 100: 22/100 | 中位 VIF = 22.04 | 最大 VIF = 1037.39
+  设计矩阵条件数 kappa(X) = 199.94, 正规矩阵条件数 kappa(X^T X) = 39977.83
+</code></pre>
+</div>
+<div class="output display_data">
+<div>
+<style scoped="">
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>feature</th>
+      <th>VIF</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>TotalPctDiv</td>
+      <td>1037.3949</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>OwnOccMedVal</td>
+      <td>577.7457</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>PctPersOwnOccup</td>
+      <td>570.0066</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>PctHousOwnOcc</td>
+      <td>550.7010</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>PctRecImmig8</td>
+      <td>478.2198</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>FemalePctDiv</td>
+      <td>336.3847</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>PctRecImmig5</td>
+      <td>313.3046</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>PctRecImmig10</td>
+      <td>302.2433</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>population</td>
+      <td>290.9750</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>numbUrban</td>
+      <td>282.1043</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="output display_data">
+<p><img src="assets/img_03.png" width="950"></p>
+</div>
+</div>
+<div id="bb6223bb" class="cell markdown">
+<h3 id="共线性诊断结果">共线性诊断结果</h3>
+<ul><li>绝对相关系数达到 0.95、0.90 和 0.80 的特征对分别为 23 对、49 对和 127 对。</li><li>在用于共线性诊断的 100 个特征中，65 个特征的 VIF 大于 10，最大 VIF 约为 1037.39；设计矩阵条件数约为 199.94。</li><li>诊断结果表明部分输入变量之间存在较强的线性相关关系。即使普通最小二乘回归（OLS）具有一定的预测能力，其系数估计仍可能受到共线性的影响，因此不宜将回归系数大小直接解释为变量的独立贡献。</li></ul>
+<p>共线性审计涉及 100 个特征；主模型同样采用 100 个输入特征，但具体由 99 个普查特征与 1 个调查指示变量构成。两种特征集合的统计口径应予以区分。</p>
+<p>上述诊断结果为引入 Ridge、Lasso 和 ElasticNet 等正则化方法提供了依据，并为后续比较回归系数及特征选择稳定性奠定基础。</p>
+</div>
+<div id="2448a44f" class="cell markdown">
+<h2 id="4-正则化回归建模超参数寻优系数路径与符号分析">4.
+正则化回归建模：超参数寻优、系数路径与符号分析</h2>
+<p>普通最小二乘回归（OLS）不引入系数惩罚项。Ridge 回归采用 L2 正则化以收缩回归系数，Lasso 回归采用 L1 正则化以实现部分系数的稀疏化，ElasticNet 则结合 L1 与 L2 惩罚。主成分回归（PCR）通过对输入特征降维后进行回归，Huber 回归利用稳健损失函数减小较大残差对模型拟合的影响。</p>
+<p>模型预处理中，连续特征的中位数插补及 Z-score 标准化参数均在对应训练折内估计，二元调查指示变量予以保留。本节报告五折交叉验证下的超参数选择结果，第 5 节进一步比较随机交叉验证、嵌套交叉验证及跨州分组验证的预测性能。</p>
+</div>
+<div id="0cdeba4b" class="cell code" data-execution_count="5">
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="ss">f"</span><span class="sc">{</span>DATA_DIR<span class="sc">}</span><span class="ss">/best_params.json"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    best_params <span class="op">=</span> json.load(f)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"由粗到细 5 折交叉验证最优超参数:"</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k, v <span class="kw">in</span> best_params.items():</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> k <span class="op">!=</span> <span class="st">"nested_cv"</span>:</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>k<span class="sc">:20s}</span><span class="ss">: </span><span class="sc">{</span>v<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>FIG_DIR<span class="sc">}</span><span class="ss">/fig3_cv_tuning_curves.png"</span>, width<span class="op">=</span><span class="dv">980</span>))</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>由粗到细 5 折交叉验证最优超参数:
+  ridge_alpha_min     : 25.11886431509582
+  ridge_alpha_1se     : 1995.262314968883
+  lasso_alpha_min     : 0.0002738419634264361
+  lasso_alpha_1se     : 0.01539926526059492
+  en_alpha_min        : 0.00035027994053095216
+  en_l1_ratio_min     : 0.8
+  pcr_best_k          : 90
+  huber_alpha         : 56.23413251903491
+</code></pre>
+</div>
+<div class="output display_data">
+<p><img src="assets/img_04.png" width="980"></p>
+</div>
+</div>
+<div id="621234a6" class="cell markdown">
+<h3 id="41-超参数选择结果">4.1 超参数选择结果</h3>
+<p>正则化强度 α 决定系数惩罚程度。α 较小时，模型接近未正则化的回归模型；α 过大可能造成有效信息损失。本文通过比较交叉验证误差确定相应的超参数，并综合考虑模型复杂度与预测性能。</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>模型或选择规则</th>
+<th>已保存的参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ridge（min）</td>
+<td>alpha = 25.1189</td>
+<td>最小交叉验证误差对应的惩罚强度</td>
+</tr>
+<tr class="even">
+<td>Ridge（1-SE）</td>
+<td>alpha = 1995.2623</td>
+<td>更强惩罚的参考参数</td>
+</tr>
+<tr class="odd">
+<td>Lasso（min）</td>
+<td>alpha = 0.000274</td>
+<td>偏重最小误差，全数据拟合保留 75 个特征</td>
+</tr>
+<tr class="even">
+<td>Lasso（1-SE）</td>
+<td>alpha = 0.015399</td>
+<td>在最小误差的一个标准误范围内选更强惩罚，全数据拟合保留 11
+个特征</td>
+</tr>
+<tr class="odd">
+<td>ElasticNet</td>
+<td>alpha = 0.000350，l1_ratio = 0.80</td>
+<td>同时考虑 L1 与 L2 惩罚</td>
+</tr>
+<tr class="even">
+<td>PCR</td>
+<td>90 个主成分</td>
+<td>在本次回归候选主成分数量搜索中选择</td>
+</tr>
+<tr class="odd">
+<td>Huber</td>
+<td>alpha = 56.2341</td>
+<td>当前稳健回归最优搜索参数</td>
+</tr>
+</tbody>
+</table>
+<p>Ridge 和 Lasso 的调参曲线反映了交叉验证误差随 α 的变化规律。ElasticNet 采用由粗到细的网格搜索策略：第一轮粗搜索中最低 MSE 对应 α 约为 0.000383、l1_ratio = 0.70；进一步细化搜索后，最终参数为 α 约 0.000350、l1_ratio = 0.80。所示热力图主要反映第一轮粗搜索结果，最终参数以细化搜索结果为准。</p>
+<p>Lasso 1-SE 在最小交叉验证误差的一个标准误范围内选择正则化强度较大的模型，有助于降低模型复杂度。其预测性能将在第 5 节结合随机交叉验证和跨州分组验证进一步评价。</p>
+</div>
+<div id="f46a35be" class="cell code" data-execution_count="6">
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 正则化系数路径与 OLS 符号反转对比</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>coef_df <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>DATA_DIR<span class="sc">}</span><span class="ss">/coefficients_comparison.csv"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>sign_flips <span class="op">=</span> coef_df[coef_df[<span class="st">"SignFlip_OLS"</span>]].sort_values(<span class="st">"OLS"</span>, key<span class="op">=</span><span class="bu">abs</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"单变量 |r| &gt; 0.30 但 OLS 偏回归系数与单变量相关性方向相反的特征共 </span><span class="sc">{</span><span class="bu">len</span>(sign_flips)<span class="sc">}</span><span class="ss"> 个:"</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>display(sign_flips[[<span class="st">"feature"</span>, <span class="st">"Univariate_r"</span>, <span class="st">"OLS"</span>, <span class="st">"Ridge (L2)"</span>, <span class="st">"Lasso (min)"</span>, <span class="st">"ElasticNet"</span>]].head(<span class="dv">10</span>).<span class="bu">round</span>(<span class="dv">4</span>))</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>FIG_DIR<span class="sc">}</span><span class="ss">/fig4_regularization_paths_signflip.png"</span>, width<span class="op">=</span><span class="dv">980</span>))</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>单变量 |r| &gt; 0.30 但 OLS 偏回归系数与单变量相关性方向相反的特征共 15 个:
+</code></pre>
+</div>
+<div class="output display_data">
+<div>
+<style scoped="">
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>feature</th>
+      <th>Univariate_r</th>
+      <th>OLS</th>
+      <th>Ridge (L2)</th>
+      <th>Lasso (min)</th>
+      <th>ElasticNet</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>73</th>
+      <td>PctHousOwnOcc</td>
+      <td>-0.4707</td>
+      <td>0.1032</td>
+      <td>0.0079</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <th>41</th>
+      <td>TotalPctDiv</td>
+      <td>0.5528</td>
+      <td>-0.0958</td>
+      <td>-0.0062</td>
+      <td>-0.0000</td>
+      <td>-0.0000</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>medFamInc</td>
+      <td>-0.4391</td>
+      <td>0.0556</td>
+      <td>0.0138</td>
+      <td>0.0153</td>
+      <td>0.0147</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>PctEmploy</td>
+      <td>-0.3316</td>
+      <td>0.0430</td>
+      <td>0.0288</td>
+      <td>0.0274</td>
+      <td>0.0270</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>PctPopUnderPov</td>
+      <td>0.5219</td>
+      <td>-0.0408</td>
+      <td>-0.0311</td>
+      <td>-0.0327</td>
+      <td>-0.0326</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>numbUrban</td>
+      <td>0.3629</td>
+      <td>-0.0403</td>
+      <td>-0.0122</td>
+      <td>-0.0131</td>
+      <td>-0.0130</td>
+    </tr>
+    <tr>
+      <th>61</th>
+      <td>PctNotSpeakEnglWell</td>
+      <td>0.3000</td>
+      <td>-0.0334</td>
+      <td>-0.0219</td>
+      <td>-0.0201</td>
+      <td>-0.0197</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>PctLess9thGrade</td>
+      <td>0.4111</td>
+      <td>-0.0220</td>
+      <td>-0.0188</td>
+      <td>-0.0123</td>
+      <td>-0.0120</td>
+    </tr>
+    <tr>
+      <th>37</th>
+      <td>PctOccupMgmtProf</td>
+      <td>-0.3391</td>
+      <td>0.0207</td>
+      <td>0.0108</td>
+      <td>0.0072</td>
+      <td>0.0070</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>perCapInc</td>
+      <td>-0.3521</td>
+      <td>0.0173</td>
+      <td>-0.0030</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="output display_data">
+<p><img src="assets/img_05.png" width="980"></p>
+</div>
+</div>
+<div id="f8209931" class="cell markdown">
+<h3 id="42-单变量相关性和多变量回归系数">4.2
+单变量相关性和多变量回归系数</h3>
+<p>上表共列出 15 个单变量相关系数与 OLS 偏回归系数符号相反、且单变量相关性较强的特征，选取以下变量进行比较：</p>
+<table>
+<thead>
+<tr class="header">
+<th>变量</th>
+<th style="text-align: right;">单变量相关系数</th>
+<th style="text-align: right;">OLS 系数</th>
+<th style="text-align: right;">Ridge 系数</th>
+<th style="text-align: right;">ElasticNet 系数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PctHousOwnOcc（自有住房比例）</td>
+<td style="text-align: right;">−0.4707</td>
+<td style="text-align: right;">0.1032</td>
+<td style="text-align: right;">0.0079</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td>medFamInc（家庭收入中位数）</td>
+<td style="text-align: right;">−0.4391</td>
+<td style="text-align: right;">0.0556</td>
+<td style="text-align: right;">0.0138</td>
+<td style="text-align: right;">0.0147</td>
+</tr>
+</tbody>
+</table>
+<p>单变量相关系数反映目标变量与某一特征之间的边际线性关联；多变量回归系数则反映在控制模型中其他变量条件下的关联。因此，在共线性较强时，两者可能出现符号差异。以 PctHousOwnOcc 为例，Ridge 回归使其系数明显收缩，ElasticNet 将其系数压缩为零；而 medFamInc 在相关模型中仍具有正回归系数。结果表明，正则化可以抑制部分系数的不稳定性，但不保证回归系数与单变量相关系数具有相同符号。</p>
+<p>正则化可以减小部分回归系数的绝对值，Lasso 等方法还可以将部分系数压缩为零，使模型更加简洁。但回归系数的变化并不能直接说明变量与犯罪率之间的因果关系。因此，还需要结合第 5 节的模型预测结果和第 6 节的特征稳定性分析，进一步评价正则化的效果。</p>
+</div>
+<div id="632ad4e5" class="cell markdown">
+<h2 id="5-模型性能对比跨州分组验证与特征组合实验">5.
+模型性能对比、跨州分组验证与特征组合实验</h2>
+<p>本节通过随机五折交叉验证和跨州五折交叉验证，比较各模型在不同验证方式下的预测性能。随机五折交叉验证主要评价模型在随机划分样本条件下的预测能力，跨州五折交叉验证则以州为单位划分数据，用于评价模型对未参与训练的州的泛化能力。通过比较两种验证方式下的结果，可以进一步分析模型的预测性能及其跨地区适用性。</p>
+<p>模型性能主要采用均方根误差（RMSE）和决定系数（R²）评价。RMSE 越小表示预测误差越低，R² 越高表示模型相对于均值基准的预测表现越好。在此基础上，结合嵌套交叉验证、配对误差检验及特征组合实验，对模型性能差异进行综合分析。</p>
+</div>
+<div id="1590ab38" class="cell code" data-execution_count="7">
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>model_sum <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>DATA_DIR<span class="sc">}</span><span class="ss">/model_summary_main.csv"</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>sig_df <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>DATA_DIR<span class="sc">}</span><span class="ss">/significance_tests.csv"</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>ablation_df <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>DATA_DIR<span class="sc">}</span><span class="ss">/preprocessing_ablation.csv"</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>subcohort_df <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>DATA_DIR<span class="sc">}</span><span class="ss">/lemas_subcohort_results.csv"</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"表 4-1: 七类回归模型在随机 5 折与跨州 GroupKFold 下的泛化性能"</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>display(model_sum[[<span class="st">"Model"</span>, <span class="st">"Active_Features"</span>, <span class="st">"Rand_RMSE_mean"</span>, <span class="st">"Rand_RMSE_sd"</span>, <span class="st">"Rand_R2_mean"</span>, <span class="st">"Rand_NegPreds"</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"Group_RMSE_mean"</span>, <span class="st">"Group_RMSE_sd"</span>, <span class="st">"Group_R2_mean"</span>, <span class="st">"RMSE_Gap_Pct"</span>]].<span class="bu">round</span>(<span class="dv">4</span>))</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">5×5 嵌套交叉验证泛化结果:"</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>display(pd.DataFrame(best_params[<span class="st">"nested_cv"</span>]).T.<span class="bu">round</span>(<span class="dv">4</span>))</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">表 4-2: 基于全样本折外平方误差的配对统计显著性检验 (n = 1,994)"</span>)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>display(sig_df.<span class="bu">round</span>(<span class="dv">6</span>))</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">表 4-3: 全样本特征治理消融 (n = 1,994) 与 LEMAS 完整子样本高 p/n 双轨实验 (n = 319)"</span>)</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>display(ablation_df.<span class="bu">round</span>(<span class="dv">5</span>))</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>display(subcohort_df.<span class="bu">round</span>(<span class="dv">4</span>))</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>FIG_DIR<span class="sc">}</span><span class="ss">/fig5_model_comparison_validation.png"</span>, width<span class="op">=</span><span class="dv">960</span>))</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>表 4-1: 七类回归模型在随机 5 折与跨州 GroupKFold 下的泛化性能
+
+5×5 嵌套交叉验证泛化结果:
+
+表 4-2: 基于全样本折外平方误差的配对统计显著性检验 (n = 1,994)
+
+表 4-3: 全样本特征治理消融 (n = 1,994) 与 LEMAS 完整子样本高 p/n 双轨实验 (n = 319)
+</code></pre>
+</div>
+<div class="output display_data">
+<div>
+<style scoped="">
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="print-shrink-xl dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Model</th>
+      <th>Active_Features</th>
+      <th>Rand_RMSE_mean</th>
+      <th>Rand_RMSE_sd</th>
+      <th>Rand_R2_mean</th>
+      <th>Rand_NegPreds</th>
+      <th>Group_RMSE_mean</th>
+      <th>Group_RMSE_sd</th>
+      <th>Group_R2_mean</th>
+      <th>RMSE_Gap_Pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>OLS</td>
+      <td>100</td>
+      <td>0.1365</td>
+      <td>0.0118</td>
+      <td>0.6536</td>
+      <td>69</td>
+      <td>0.1498</td>
+      <td>0.0215</td>
+      <td>0.5476</td>
+      <td>9.7377</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Ridge (L2)</td>
+      <td>100</td>
+      <td>0.1358</td>
+      <td>0.0122</td>
+      <td>0.6574</td>
+      <td>61</td>
+      <td>0.1483</td>
+      <td>0.0227</td>
+      <td>0.5573</td>
+      <td>9.2282</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Lasso (min)</td>
+      <td>75</td>
+      <td>0.1356</td>
+      <td>0.0122</td>
+      <td>0.6581</td>
+      <td>69</td>
+      <td>0.1488</td>
+      <td>0.0222</td>
+      <td>0.5542</td>
+      <td>9.6810</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Lasso (1-SE)</td>
+      <td>11</td>
+      <td>0.1408</td>
+      <td>0.0131</td>
+      <td>0.6317</td>
+      <td>6</td>
+      <td>0.1468</td>
+      <td>0.0259</td>
+      <td>0.5722</td>
+      <td>4.1927</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>ElasticNet</td>
+      <td>75</td>
+      <td>0.1356</td>
+      <td>0.0122</td>
+      <td>0.6581</td>
+      <td>69</td>
+      <td>0.1488</td>
+      <td>0.0222</td>
+      <td>0.5543</td>
+      <td>9.6730</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>PCR (PCA+OLS)</td>
+      <td>90</td>
+      <td>0.1364</td>
+      <td>0.0117</td>
+      <td>0.6544</td>
+      <td>77</td>
+      <td>0.1492</td>
+      <td>0.0218</td>
+      <td>0.5515</td>
+      <td>9.3925</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Huber (Robust)</td>
+      <td>100</td>
+      <td>0.1366</td>
+      <td>0.0138</td>
+      <td>0.6533</td>
+      <td>45</td>
+      <td>0.1497</td>
+      <td>0.0265</td>
+      <td>0.5514</td>
+      <td>9.5836</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="output display_data">
+<div>
+<style scoped="">
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>nested_rmse_mean</th>
+      <th>nested_rmse_sd</th>
+      <th>nested_r2_mean</th>
+      <th>nested_r2_sd</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Ridge</th>
+      <td>0.1360</td>
+      <td>0.0122</td>
+      <td>0.6565</td>
+      <td>0.0301</td>
+    </tr>
+    <tr>
+      <th>Lasso</th>
+      <td>0.1358</td>
+      <td>0.0122</td>
+      <td>0.6572</td>
+      <td>0.0301</td>
+    </tr>
+    <tr>
+      <th>ElasticNet</th>
+      <td>0.1359</td>
+      <td>0.0122</td>
+      <td>0.6569</td>
+      <td>0.0299</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="output display_data">
+<div>
+<style scoped="">
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>model_A</th>
+      <th>model_B</th>
+      <th>mean_se_diff</th>
+      <th>paired_t</th>
+      <th>paired_t_p</th>
+      <th>wilcoxon_p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>OLS</td>
+      <td>ElasticNet</td>
+      <td>0.0002</td>
+      <td>2.4735</td>
+      <td>0.0135</td>
+      <td>0.0013</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>OLS</td>
+      <td>Ridge (L2)</td>
+      <td>0.0002</td>
+      <td>1.9942</td>
+      <td>0.0463</td>
+      <td>0.0114</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>OLS</td>
+      <td>Lasso (min)</td>
+      <td>0.0002</td>
+      <td>2.5123</td>
+      <td>0.0121</td>
+      <td>0.0012</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>PCR (PCA+OLS)</td>
+      <td>ElasticNet</td>
+      <td>0.0002</td>
+      <td>2.1544</td>
+      <td>0.0313</td>
+      <td>7.469e-07</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Lasso (1-SE)</td>
+      <td>ElasticNet</td>
+      <td>0.0015</td>
+      <td>4.1888</td>
+      <td>2.927e-05</td>
+      <td>0.0035</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Ridge (L2)</td>
+      <td>ElasticNet</td>
+      <td>0.0000</td>
+      <td>0.9301</td>
+      <td>0.3525</td>
+      <td>0.8328</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Lasso (min)</td>
+      <td>ElasticNet</td>
+      <td>-0.0000</td>
+      <td>-0.0840</td>
+      <td>0.9331</td>
+      <td>0.2445</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>ElasticNet</td>
+      <td>Huber (Robust)</td>
+      <td>-0.0003</td>
+      <td>-1.6988</td>
+      <td>0.0895</td>
+      <td>0.0001</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="output display_data">
+<div>
+<style scoped="">
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Experiment</th>
+      <th>p</th>
+      <th>RMSE</th>
+      <th>RMSE_sd</th>
+      <th>R2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>A1: 99 Pure Census Only</td>
+      <td>99</td>
+      <td>0.1357</td>
+      <td>0.0120</td>
+      <td>0.6576</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>A2: 99 Census + has_lemas_survey</td>
+      <td>100</td>
+      <td>0.1356</td>
+      <td>0.0122</td>
+      <td>0.6581</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>A3: 99 Census + LemasPctOfficDrugUn (raw)</td>
+      <td>100</td>
+      <td>0.1358</td>
+      <td>0.0119</td>
+      <td>0.6573</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>A4: 99 Census + has_lemas + DrugUn</td>
+      <td>101</td>
+      <td>0.1358</td>
+      <td>0.0122</td>
+      <td>0.6575</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="output display_data">
+<div>
+<style scoped="">
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="print-shrink dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Track</th>
+      <th>Model</th>
+      <th>p</th>
+      <th>RMSE</th>
+      <th>RMSE_sd</th>
+      <th>R2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Subcohort: 99 Pure Census Only</td>
+      <td>OLS</td>
+      <td>99</td>
+      <td>0.2055</td>
+      <td>0.0117</td>
+      <td>0.4252</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Subcohort: 99 Pure Census Only</td>
+      <td>Ridge(CV)</td>
+      <td>99</td>
+      <td>0.1705</td>
+      <td>0.0156</td>
+      <td>0.6096</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Subcohort: 99 Pure Census Only</td>
+      <td>Lasso(CV)</td>
+      <td>99</td>
+      <td>0.1678</td>
+      <td>0.0137</td>
+      <td>0.6228</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Subcohort: 99 Pure Census Only</td>
+      <td>ElasticNet(CV)</td>
+      <td>99</td>
+      <td>0.1677</td>
+      <td>0.0137</td>
+      <td>0.6230</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Subcohort: 99 Census + 23 LEMAS Police (p=122)</td>
+      <td>OLS</td>
+      <td>122</td>
+      <td>0.2183</td>
+      <td>0.0153</td>
+      <td>0.3488</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Subcohort: 99 Census + 23 LEMAS Police (p=122)</td>
+      <td>Ridge(CV)</td>
+      <td>122</td>
+      <td>0.1708</td>
+      <td>0.0139</td>
+      <td>0.6077</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Subcohort: 99 Census + 23 LEMAS Police (p=122)</td>
+      <td>Lasso(CV)</td>
+      <td>122</td>
+      <td>0.1684</td>
+      <td>0.0135</td>
+      <td>0.6197</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Subcohort: 99 Census + 23 LEMAS Police (p=122)</td>
+      <td>ElasticNet(CV)</td>
+      <td>122</td>
+      <td>0.1685</td>
+      <td>0.0139</td>
+      <td>0.6196</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="output display_data">
+<p><img src="assets/img_06.png" width="960"></p>
+</div>
+</div>
+<div id="e929c453" class="cell markdown">
+<h3 id="51-回归模型的预测误差与模型选择">5.1
+回归模型的预测误差与模型选择</h3>
+<p>表 4-1 汇总了各回归模型在随机五折及跨州五折交叉验证中的预测性能。下表对各模型在目标变量原始归一化尺度上的折均 RMSE 进行比较：</p>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>模型</th>
+<th style="text-align: right;">全数据拟合的非零特征数 / 主成分数</th>
+<th style="text-align: right;">随机五折 RMSE</th>
+<th style="text-align: right;">跨州五折 RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OLS</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.1365</td>
+<td style="text-align: right;">0.1498</td>
+</tr>
+<tr class="even">
+<td>Ridge</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.1358</td>
+<td style="text-align: right;">0.1483</td>
+</tr>
+<tr class="odd">
+<td>Lasso（min）</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">0.1356</td>
+<td style="text-align: right;">0.1488</td>
+</tr>
+<tr class="even">
+<td>Lasso（1-SE）</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0.1408</td>
+<td style="text-align: right;">0.1468</td>
+</tr>
+<tr class="odd">
+<td>ElasticNet</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">0.1356</td>
+<td style="text-align: right;">0.1488</td>
+</tr>
+<tr class="even">
+<td>PCR</td>
+<td style="text-align: right;">90 个主成分</td>
+<td style="text-align: right;">0.1364</td>
+<td style="text-align: right;">0.1492</td>
+</tr>
+<tr class="odd">
+<td>Huber</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.1366</td>
+<td style="text-align: right;">0.1497</td>
+</tr>
+</tbody>
+</table>
+<ul><li><strong>随机五折交叉验证：</strong>Lasso(min) 和 ElasticNet 的 RMSE 均约为 0.1356，相较 OLS 的 0.1365 降低约 0.65%，表明正则化模型的预测性能有所改善，但改善幅度较小。</li><li><strong>跨州五折交叉验证：</strong>各模型的 RMSE 均高于随机五折结果。Lasso 1-SE 的跨州 RMSE 最低，为 0.1468，折均 R² 为 0.5722，完整样本拟合保留 11 个特征。ElasticNet 和 Lasso 1-SE 的 RMSE 相较随机五折分别增加约 9.67% 和 4.19%。</li><li><strong>嵌套交叉验证：</strong>Ridge、Lasso 和 ElasticNet 的外层验证 RMSE 分别约为 0.1360、0.1358 和 0.1359，折间标准差均约为 0.0122，表明三种模型在该验证设置下的预测性能较为接近。固定超参数的随机或跨州验证结果与独立嵌套交叉验证结果应区分解读。</li></ul>
+<p>综合比较来看，Lasso(min) 和 ElasticNet 在随机五折交叉验证中具有较好的预测性能；在本研究的跨州五折交叉验证中，Lasso 1-SE 的 RMSE 最低，并且在完整样本拟合中仅保留 11 个特征，具有模型结构简洁的优势。不同交叉验证折的特征选择结果可能存在差异，因而该特征数量仅对应完整样本拟合结果。</p>
+</div>
+<div id="494eb239" class="cell markdown">
+<h3 id="52-配对误差检验">5.2 配对误差检验</h3>
+<p>表 4-2
+对同一批样本的折外平方预测误差进行配对比较，部分代表性结果如下：</p>
+<table>
+<thead>
+<tr class="header">
+<th>模型对比</th>
+<th style="text-align: right;">配对 t 检验 p 值</th>
+<th style="text-align: right;">Wilcoxon 检验 p 值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OLS 与 ElasticNet</td>
+<td style="text-align: right;">0.0135</td>
+<td style="text-align: right;">0.0013</td>
+</tr>
+<tr class="even">
+<td>OLS 与 Ridge</td>
+<td style="text-align: right;">0.0463</td>
+<td style="text-align: right;">0.0114</td>
+</tr>
+<tr class="odd">
+<td>OLS 与 Lasso(min)</td>
+<td style="text-align: right;">0.0121</td>
+<td style="text-align: right;">0.0012</td>
+</tr>
+<tr class="even">
+<td>Ridge 与 ElasticNet</td>
+<td style="text-align: right;">0.3525</td>
+<td style="text-align: right;">0.8328</td>
+</tr>
+<tr class="odd">
+<td>Lasso(min) 与 ElasticNet</td>
+<td style="text-align: right;">0.9331</td>
+<td style="text-align: right;">0.2445</td>
+</tr>
+</tbody>
+</table>
+<p>在未经多重比较校正的 0.05 显著性水平下，OLS 与 ElasticNet、Ridge、Lasso(min) 的部分配对检验结果提示预测误差存在差异；Ridge 与 ElasticNet、Lasso(min) 与 ElasticNet 的比较未提供充分的差异证据。由于交叉验证折外误差之间可能存在相关性，且涉及多组模型比较，上述检验结果主要用于辅助描述模型性能差异，不宜视为独立外部验证下的确证性推断。</p>
+<p>结合 RMSE 约 0.65% 的改善幅度，统计检验结果应与实际误差变化共同解释。较小的 p 值并不意味着预测性能具有较大的实际改善。</p>
+</div>
+<div id="af00d1d7" class="cell markdown">
+<h3 id="53-为什么最后采用-100-个输入特征">5.3 输入特征组合比较与选择</h3>
+<p>针对第 2 节发现的警务调查缺失问题，本节设置不同的特征组合，评价新增警务变量和调查指示变量对回归预测性能的影响。表 4-3 的实验结果如下：</p>
+<table>
+<thead>
+<tr class="header">
+<th>实验</th>
+<th>特征数</th>
+<th>随机五折 RMSE</th>
+<th>RMSE 折间标准差</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>99</td>
+<td>0.135745</td>
+<td>0.0120</td>
+<td>0.6576</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>100</td>
+<td>0.135638</td>
+<td>0.0122</td>
+<td>0.6581</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>100</td>
+<td>0.135804</td>
+<td>0.0119</td>
+<td>0.6573</td>
+</tr>
+<tr class="even">
+<td>A4</td>
+<td>101</td>
+<td>0.135768</td>
+<td>0.0122</td>
+<td>0.6575</td>
+</tr>
+</tbody>
+</table>
+<p>A1：99 个普查特征；A2：99 个普查特征 + 调查指示变量；A3：99
+个普查特征 + 原始
+<code>LemasPctOfficDrugUn</code>；A4：同时加入两个变量。</p>
+<p>A2 的 RMSE 最低，为 0.135638，相较 A1 的 0.135745 降低约 0.079%。考虑到改善幅度较小，选择 A2 的主要依据是该组合能够保留调查可用性信息，同时维持与仅使用普查特征接近的预测性能。</p>
+<p>针对 319 个 LEMAS 完整样本，进一步比较仅使用 99 个普查特征和使用全部 122 个候选预测特征（99 个普查特征与 23 个警务特征）两种方案。ElasticNet 的 RMSE 分别为 0.1677 和 0.1685，R² 分别为 0.6230 和 0.6196。在该子样本及实验设置下，增加警务特征未表现出明显的预测性能优势。鉴于完整子样本与全样本的构成不同，两组实验的绝对误差不宜直接比较。</p>
+<p>在包含 122 个特征的完整子样本实验中，OLS 与 ElasticNet 的 R² 分别为 0.3488 和 0.6196，差值为 0.2708，即约 27.1 个百分点（该差异仅适用于本子样本实验）。</p>
+<p><br></p>
+</div>
+<div id="6d183b81" class="cell markdown">
+<h2 id="6-bootstrapb--200稳定性选择与系数分析">6. Bootstrap（B =
+200）稳定性选择与系数分析</h2>
+<p>为进一步考察高维共线性条件下模型特征选择及系数估计的稳定性，本节采用 Bootstrap 有放回重抽样方法，对 Lasso 1-SE 和 ElasticNet 的 200 次重抽样结果进行比较，统计各特征的入选频率及回归系数经验区间。</p>
+</div>
+<div id="8313a85d" class="cell code" data-execution_count="8">
+<div class="sourceCode" id="cb15"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>stab_df <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>DATA_DIR<span class="sc">}</span><span class="ss">/bootstrap_stability.csv"</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"ElasticNet 95% Bootstrap 经验置信区间严格不含 0 的稳健特征数: </span><span class="sc">{</span>stab_df[<span class="st">'en_ci_nonzero'</span>]<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> 个"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>display(stab_df[[<span class="st">"feature"</span>, <span class="st">"en_mean"</span>, <span class="st">"en_ci_low"</span>, <span class="st">"en_ci_high"</span>, <span class="st">"en_freq"</span>, <span class="st">"lasso_1se_freq"</span>]].head(<span class="dv">15</span>).<span class="bu">round</span>(<span class="dv">4</span>))</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>FIG_DIR<span class="sc">}</span><span class="ss">/fig6_bootstrap_stability.png"</span>, width<span class="op">=</span><span class="dv">960</span>))</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>ElasticNet 95% Bootstrap 经验置信区间严格不含 0 的稳健特征数: 24 个
+</code></pre>
+</div>
+<div class="output display_data">
+<div>
+<style scoped="">
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>feature</th>
+      <th>en_mean</th>
+      <th>en_ci_low</th>
+      <th>en_ci_high</th>
+      <th>en_freq</th>
+      <th>lasso_1se_freq</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>PersPerOccupHous</td>
+      <td>0.0587</td>
+      <td>0.0095</td>
+      <td>0.1105</td>
+      <td>0.9950</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>MedRent</td>
+      <td>0.0507</td>
+      <td>0.0246</td>
+      <td>0.0839</td>
+      <td>1.0000</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>racepctblack</td>
+      <td>0.0476</td>
+      <td>0.0224</td>
+      <td>0.0730</td>
+      <td>1.0000</td>
+      <td>0.2550</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>PctKids2Par</td>
+      <td>-0.0476</td>
+      <td>-0.0843</td>
+      <td>0.0000</td>
+      <td>0.9500</td>
+      <td>1.0000</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>RentLowQ</td>
+      <td>-0.0447</td>
+      <td>-0.0642</td>
+      <td>-0.0264</td>
+      <td>1.0000</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>whitePerCap</td>
+      <td>-0.0364</td>
+      <td>-0.0754</td>
+      <td>-0.0072</td>
+      <td>1.0000</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>PctPersDenseHous</td>
+      <td>0.0359</td>
+      <td>0.0057</td>
+      <td>0.0667</td>
+      <td>0.9850</td>
+      <td>0.9550</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>PctIlleg</td>
+      <td>0.0324</td>
+      <td>0.0090</td>
+      <td>0.0566</td>
+      <td>0.9900</td>
+      <td>1.0000</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>agePct12t29</td>
+      <td>-0.0324</td>
+      <td>-0.0589</td>
+      <td>-0.0077</td>
+      <td>0.9900</td>
+      <td>0.0050</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>PctPopUnderPov</td>
+      <td>-0.0318</td>
+      <td>-0.0540</td>
+      <td>-0.0102</td>
+      <td>0.9950</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>MalePctDivorce</td>
+      <td>0.0292</td>
+      <td>0.0093</td>
+      <td>0.0534</td>
+      <td>1.0000</td>
+      <td>0.9250</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>PctEmploy</td>
+      <td>0.0279</td>
+      <td>0.0073</td>
+      <td>0.0515</td>
+      <td>1.0000</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>MalePctNevMarr</td>
+      <td>0.0276</td>
+      <td>0.0057</td>
+      <td>0.0490</td>
+      <td>0.9950</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>pctWWage</td>
+      <td>-0.0272</td>
+      <td>-0.0537</td>
+      <td>0.0000</td>
+      <td>0.9600</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>PctWorkMom</td>
+      <td>-0.0272</td>
+      <td>-0.0422</td>
+      <td>-0.0131</td>
+      <td>1.0000</td>
+      <td>0.6850</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="output display_data">
+<p><img src="assets/img_07.png" width="960"></p>
+</div>
+</div>
+<div id="0312af49" class="cell markdown">
+<h3 id="稳定性选择的结果">稳定性选择的结果</h3>
+<p>将特征在 200 次重抽样拟合中回归系数非零的次数占比定义为入选频率。例如，入选频率为 100% 表示该特征在全部重抽样拟合中均被选中。ElasticNet 中共有 24 个特征的 95% Bootstrap 经验区间严格不包含 0，可作为描述其系数稳定性的依据，但不构成因果关系或独立外部显著性的证据。</p>
+<table>
+<colgroup>
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>代表性变量</th>
+<th style="text-align: right;">ElasticNet 入选频率</th>
+<th style="text-align: right;">Lasso 1-SE 入选频率</th>
+<th>ElasticNet 系数的 95% 经验区间</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MedRent（租金中位数）</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td>[0.0246, 0.0839]</td>
+</tr>
+<tr class="even">
+<td>PersPerOccupHous（每套住房人口数）</td>
+<td style="text-align: right;">99.5%</td>
+<td style="text-align: right;">0.0%</td>
+<td>[0.0095, 0.1105]</td>
+</tr>
+<tr class="odd">
+<td>PctPersDenseHous（居住拥挤相关比例）</td>
+<td style="text-align: right;">98.5%</td>
+<td style="text-align: right;">95.5%</td>
+<td>[0.0057, 0.0667]</td>
+</tr>
+</tbody>
+</table>
+<p>MedRent 和 PersPerOccupHous 在 ElasticNet 中具有较高的入选频率，但在 Lasso 1-SE 中未被选中；PctPersDenseHous 在两种模型中均具有较高的入选频率。这一差异表明，不同正则化惩罚方式及强度可能使模型对相关特征产生不同的选择结果。</p>
+<p><br></p>
+</div>
+<div id="ca1746b0" class="cell markdown">
+<h2 id="7-残差诊断目标变量变换与强影响样本">7.
+残差诊断、目标变量变换与强影响样本</h2>
+<p>在回归模型预测性能评价的基础上，本节进一步分析预测越界及残差分布问题。针对目标变量右偏、负值预测和潜在异方差等现象，对比未变换的 ElasticNet、平方根变换、对数变换及 Yeo-Johnson 变换的结果，统一在目标变量原始归一化尺度上评价 RMSE、MAE 和 R²。</p>
+<p>残差散点图、Q-Q 图及
+Breusch–Pagan（BP）检验用于辅助判断残差分布和异方差；Cook's Distance
+用于识别对拟合影响较大的样本，不直接代表数据异常或错误。</p>
+</div>
+<div id="00df1272" class="cell code" data-execution_count="9">
+<div class="sourceCode" id="cb17"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>tr_df <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>DATA_DIR<span class="sc">}</span><span class="ss">/target_transform_results.csv"</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>oof_diag <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>DATA_DIR<span class="sc">}</span><span class="ss">/oof_diagnostics.csv"</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"表 4-4: 不同方差稳定化变换在原始尺度下的预测精度与残差诊断"</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>display(tr_df.<span class="bu">round</span>(<span class="dv">4</span>))</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Cook's Distance 最高的 8 个强影响社区:"</span>)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>display(oof_diag.nlargest(<span class="dv">8</span>, <span class="st">"cooks_d"</span>)[[<span class="st">"communityname"</span>, <span class="st">"state"</span>, <span class="st">"y_true"</span>, <span class="st">"raw_pred"</span>, <span class="st">"raw_resid"</span>, <span class="st">"cooks_d"</span>, <span class="st">"leverage"</span>]].<span class="bu">round</span>(<span class="dv">4</span>))</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>FIG_DIR<span class="sc">}</span><span class="ss">/fig7_residual_diagnostics.png"</span>, width<span class="op">=</span><span class="dv">950</span>))</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>表 4-4: 不同方差稳定化变换在原始尺度下的预测精度与残差诊断
+
+Cook's Distance 最高的 8 个强影响社区:
+</code></pre>
+</div>
+<div class="output display_data">
+<div>
+<style scoped="">
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="print-shrink-xl dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Transform</th>
+      <th>Orig_RMSE_mean</th>
+      <th>Orig_RMSE_sd</th>
+      <th>Orig_MAE_mean</th>
+      <th>Orig_R2_mean</th>
+      <th>Neg_Preds</th>
+      <th>Resid_Skew</th>
+      <th>Shapiro_W</th>
+      <th>Shapiro_p</th>
+      <th>BP_LM_stat</th>
+      <th>BP_p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Raw Y (ElasticNet)</td>
+      <td>0.1356</td>
+      <td>0.0122</td>
+      <td>0.0956</td>
+      <td>0.6581</td>
+      <td>69</td>
+      <td>0.9461</td>
+      <td>0.9356</td>
+      <td>1.543e-28</td>
+      <td>212.6100</td>
+      <td>6.797e-47</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Sqrt(Y) + Variance Correction</td>
+      <td>0.1340</td>
+      <td>0.0126</td>
+      <td>0.0911</td>
+      <td>0.6659</td>
+      <td>0</td>
+      <td>0.4489</td>
+      <td>0.9820</td>
+      <td>3.648e-15</td>
+      <td>50.0139</td>
+      <td>1.379e-11</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Log(Y+0.01) + Duan Smearing</td>
+      <td>0.1589</td>
+      <td>0.0137</td>
+      <td>0.0989</td>
+      <td>0.5286</td>
+      <td>0</td>
+      <td>-0.2041</td>
+      <td>0.9897</td>
+      <td>9.607e-11</td>
+      <td>28.1471</td>
+      <td>7.726e-07</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Yeo-Johnson (Fold-Safe)</td>
+      <td>0.1418</td>
+      <td>0.0124</td>
+      <td>0.0905</td>
+      <td>0.6260</td>
+      <td>0</td>
+      <td>0.3132</td>
+      <td>0.9917</td>
+      <td>3.350e-09</td>
+      <td>38.8742</td>
+      <td>3.619e-09</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="output display_data">
+<div>
+<style scoped="">
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>communityname</th>
+      <th>state</th>
+      <th>y_true</th>
+      <th>raw_pred</th>
+      <th>raw_resid</th>
+      <th>cooks_d</th>
+      <th>leverage</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>957</th>
+      <td>WestHollywoodcity</td>
+      <td>6</td>
+      <td>1.0000</td>
+      <td>0.4724</td>
+      <td>0.5276</td>
+      <td>0.0306</td>
+      <td>0.2129</td>
+    </tr>
+    <tr>
+      <th>82</th>
+      <td>Vernoncity</td>
+      <td>48</td>
+      <td>1.0000</td>
+      <td>0.2175</td>
+      <td>0.7825</td>
+      <td>0.0211</td>
+      <td>0.0589</td>
+    </tr>
+    <tr>
+      <th>1698</th>
+      <td>FortLauderdalecity</td>
+      <td>12</td>
+      <td>0.5900</td>
+      <td>0.9416</td>
+      <td>-0.3516</td>
+      <td>0.0167</td>
+      <td>0.1719</td>
+    </tr>
+    <tr>
+      <th>375</th>
+      <td>LaCanadaFlintridgecity</td>
+      <td>6</td>
+      <td>0.8300</td>
+      <td>0.0960</td>
+      <td>0.7340</td>
+      <td>0.0156</td>
+      <td>0.0508</td>
+    </tr>
+    <tr>
+      <th>1879</th>
+      <td>Greenwoodcity</td>
+      <td>28</td>
+      <td>0.2000</td>
+      <td>0.7776</td>
+      <td>-0.5776</td>
+      <td>0.0151</td>
+      <td>0.0856</td>
+    </tr>
+    <tr>
+      <th>462</th>
+      <td>Commercecity</td>
+      <td>6</td>
+      <td>1.0000</td>
+      <td>0.4949</td>
+      <td>0.5051</td>
+      <td>0.0143</td>
+      <td>0.1038</td>
+    </tr>
+    <tr>
+      <th>545</th>
+      <td>SantaFeSpringscity</td>
+      <td>6</td>
+      <td>0.8600</td>
+      <td>0.5001</td>
+      <td>0.3599</td>
+      <td>0.0104</td>
+      <td>0.1067</td>
+    </tr>
+    <tr>
+      <th>682</th>
+      <td>Philadelphiacity</td>
+      <td>42</td>
+      <td>0.5300</td>
+      <td>0.8961</td>
+      <td>-0.3661</td>
+      <td>0.0097</td>
+      <td>0.1176</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="output display_data">
+<p><img src="assets/img_08.png" width="950"></p>
+</div>
+</div>
+<div id="bdec94ad" class="cell markdown">
+<h3 id="71-变换前后的预测表现">7.1 变换前后的预测表现</h3>
+<table>
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>变换方式</th>
+<th style="text-align: right;">原尺度 RMSE</th>
+<th style="text-align: right;">原尺度 MAE</th>
+<th style="text-align: right;">原尺度 R²</th>
+<th style="text-align: right;">负值预测数</th>
+<th style="text-align: right;">BP 检验统计量</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>原始目标 ElasticNet</td>
+<td style="text-align: right;">0.1356</td>
+<td style="text-align: right;">0.0956</td>
+<td style="text-align: right;">0.6581</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">212.61</td>
+</tr>
+<tr class="even">
+<td>平方根变换 + 方差修正</td>
+<td style="text-align: right;">0.1340</td>
+<td style="text-align: right;">0.0911</td>
+<td style="text-align: right;">0.6659</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50.01</td>
+</tr>
+<tr class="odd">
+<td>Log 变换 + Duan Smearing</td>
+<td style="text-align: right;">0.1589</td>
+<td style="text-align: right;">0.0989</td>
+<td style="text-align: right;">0.5286</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">28.15</td>
+</tr>
+<tr class="even">
+<td>Yeo-Johnson</td>
+<td style="text-align: right;">0.1418</td>
+<td style="text-align: right;">0.0905</td>
+<td style="text-align: right;">0.6260</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">38.87</td>
+</tr>
+</tbody>
+</table>
+<p>平方根变换在本次实验中取得最低的原尺度 RMSE，且负值预测数量由未变换模型的 69 个降至 0 个。相比之下，对数变换的 BP 检验统计量较低，Yeo-Johnson 变换的 MAE 较低，表明各变换方法在不同评价指标下具有不同表现。考虑到不同变换的搜索设置及残差尺度存在差异，上述比较应限定于当前实验条件。</p>
+<p>与原始尺度相比，平方根变换后 BP 检验统计量由 212.61 降至 50.01（统计量相对降幅约 76.5%，该数值仅表示检验统计量的相对变化，而非异方差程度本身减少 76.5%）。平方根变换后的 BP 检验 p 值约为 1.38×10⁻¹¹，Shapiro–Wilk 检验 p 值约为 3.65×10⁻¹⁵，说明在相应检验假设下，残差仍存在异方差及非正态性证据。</p>
+<p>以归一化目标变量的取值范围 [0, 1] 为参考，根据 <code>oof_diagnostics.csv</code> 中记录的折外预测结果统计预测越界情况如下：</p>
+<table>
+<thead>
+<tr class="header">
+<th>预测越界情况</th>
+<th style="text-align: right;">未变换 ElasticNet</th>
+<th style="text-align: right;">平方根变换（反变换到原尺度）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>小于 0</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>大于 1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
+<p>平方根变换消除了本次实验中的负值预测，但仍存在大于 1 的预测结果。为客观反映模型的预测边界及误差特征，本研究保留原始折外预测结果，不进行额外裁剪。</p>
+<h3 id="72-q-q-图与强影响样本">7.2 Q-Q 图与强影响样本</h3>
+<p>Q-Q 图中样本点与参考直线的接近程度可用于评价残差分布与正态分布的吻合程度，平方根变换后图形有所改善，但仍不足以确认残差满足正态性假设。Cook’s Distance 用于衡量单个样本对模型拟合的潜在影响，并非判定数据错误的直接依据。例如，原输出中的某个样本真实值为 1.0000，折外预测值为 0.4724，残差为 0.5276，反映出模型对该样本的明显低估，该现象仍需结合数据质量及其他样本特征进一步分析。</p>
+<p><br></p>
+</div>
+<div id="b435c5a7" class="cell markdown">
+<h2 id="8-pca无监督聚类与二分类拓展">8. PCA、无监督聚类与二分类拓展</h2>
+<p>在回归建模基础上，本节开展三项拓展实验：采用 PCA 和 K-Means、DBSCAN 聚类分析高维数据结构；比较聚类特征融合对回归性能的影响；以历史样本目标变量的上四分位数构建二分类任务，并比较逻辑回归与高斯朴素贝叶斯的分类性能。各实验根据相应研究目标设置参数和评价指标。</p>
+</div>
+<div id="46e0d45a" class="cell markdown">
+<h3 id="81-pca-降维及信息保留">8.1 PCA 降维及信息保留</h3>
+<p>主成分分析（PCA）通过线性变换将原始相关变量转换为按解释方差排序的主成分，旨在降低特征维度并保留数据中的主要变异信息。需要指出的是，较高的解释方差不一定对应较高的目标预测信息量。</p>
+<p>根据全样本 PCA 结果（<code>pca_meta.json</code>），不同主成分数量对应的累计解释方差如下：</p>
+<table>
+<thead>
+<tr class="header">
+<th>保留主成分数</th>
+<th>累计解释方差</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td>42.26%</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>78.94%</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>80.47%</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>85.28%</td>
+</tr>
+<tr class="odd">
+<td>22</td>
+<td>90.21%</td>
+</tr>
+</tbody>
+</table>
+<p><img src="assets/img_09.png" alt="累计解释方差曲线，标出2、11、15、22个主成分"></p>
+<p><em>图 8-1　全样本 PCA 的累计解释方差曲线。</em></p>
+<p>前 2 个主成分累计解释约 42.26% 的总方差，因此二维散点图仅反映高维结构的部分信息。保留 15 个主成分时，累计解释方差达到 85.28%；保留 11 个和 22 个主成分时，则分别超过 80% 和 90%。</p>
+<p>PCR 中的 90 个主成分依据回归预测误差进行选择，与聚类采用的 15 个主成分及二维可视化具有不同的研究目的。以上累计解释方差对应全样本 PCA 的拟合结果，交叉验证训练折内独立拟合的 PCA 可能得到不同的解释方差。</p>
+</div>
+<div id="2bd4aa13" class="cell markdown">
+<h3 id="82-k-means-的聚类数量选择">8.2 K-Means 的聚类数量选择</h3>
+<p>K-Means
+将样本分到指定数量的簇中，使样本到所属簇中心的距离尽量小。已有实验在
+PCA-15 空间比较了 K=2 至 K=10
+的结果。簇内平方和（Inertia）反映簇内紧凑程度，通常随着 K
+增加而下降；轮廓系数综合衡量簇内紧凑程度和簇间分离程度，越高通常表示分离效果越好。</p>
+<table>
+<thead>
+<tr class="header">
+<th>K</th>
+<th>簇内平方和</th>
+<th>轮廓系数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td>134,014.30</td>
+<td>0.1953</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>114,509.76</td>
+<td>0.2140</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>104,905.16</td>
+<td>0.1494</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>95,648.16</td>
+<td>0.1638</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>87,379.75</td>
+<td>0.1811</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>81,694.99</td>
+<td>0.1828</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>77,291.60</td>
+<td>0.1581</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>73,577.23</td>
+<td>0.1600</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>70,319.14</td>
+<td>0.1721</td>
+</tr>
+</tbody>
+</table>
+<p><img src="assets/img_10.png" alt="K-Means 参数选择：肘部曲线和轮廓系数曲线"></p>
+<p><em>图 8-2　不同聚类数量对应的簇内平方和与轮廓系数。</em></p>
+<p>在所考察的聚类数量范围内，K = 3 时轮廓系数最高（0.2140），K = 4 时轮廓系数为 0.1494。为呈现原 K = 4 分组结果，后续采用四类划分开展描述性分析，该设置不代表轮廓系数最优。整体轮廓系数较低，表明现有分组的簇间分离程度有限，因此应谨慎解释二维投影及各组差异。</p>
+</div>
+<div id="2dea2a6f" class="cell markdown">
+<h3 id="83-二分类标签的分布与评价标准">8.3
+二分类标签的分布与评价标准</h3>
+<p>定义历史样本目标值达到或超过其上四分位数 0.33
+为正类，低于该阈值为负类。由 1,994 个原始目标值直接统计：</p>
+<table>
+<thead>
+<tr class="header">
+<th>标签</th>
+<th>判定规则</th>
+<th style="text-align: right;">样本数</th>
+<th style="text-align: right;">比例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>负类</td>
+<td>y &lt; 0.33</td>
+<td style="text-align: right;">1,489</td>
+<td style="text-align: right;">74.67%</td>
+</tr>
+<tr class="even">
+<td>正类</td>
+<td>y ≥ 0.33</td>
+<td style="text-align: right;">505</td>
+<td style="text-align: right;">25.33%</td>
+</tr>
+</tbody>
+</table>
+<p><img src="assets/img_11.png" alt="历史样本二分类类别分布"></p>
+<p><em>图 8-3　历史样本的二分类标签分布。由于阈值处存在并列值，正类样本占比为 25.33%。</em></p>
+<p>由于负类样本占比为 74.67%，若模型将全部样本预测为负类，准确率仍可达到 74.67%，但正类召回率为零。因此，有必要结合多种指标评价分类性能。精确率（Precision）反映预测为正类的样本中真实正类的比例，召回率（Recall）反映真实正类中正确识别的比例，F1 为二者的调和平均，Balanced Accuracy 为两类召回率的算术平均，AUC 反映模型对正负样本的总体区分能力。</p>
+<p>阈值 0.33 根据本研究历史样本目标变量的上四分位数确定，仅用于构建实验分类标签，不具有现实公共安全预警标准的含义。</p>
+</div>
+<div id="7422459b" class="cell code" data-execution_count="10">
+<div class="sourceCode" id="cb19"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fusion_df <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>DATA_DIR<span class="sc">}</span><span class="ss">/cluster_fusion_ablation.csv"</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>clf_df <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>DATA_DIR<span class="sc">}</span><span class="ss">/classification_extension.csv"</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"折内 K-Means 聚类特征融合消融结果 (基准 ElasticNet RMSE = 0.13564):"</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>display(fusion_df.<span class="bu">round</span>(<span class="dv">5</span>))</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">表 4-5: Top-25% 高危暴力犯罪社区分层 5 折交叉验证分类性能"</span>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>display(clf_df)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>FIG_DIR<span class="sc">}</span><span class="ss">/fig8_unsupervised_and_classification.png"</span>, width<span class="op">=</span><span class="dv">960</span>))</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>折内 K-Means 聚类特征融合消融结果 (基准 ElasticNet RMSE = 0.13564):
+
+表 4-5: Top-25% 高危暴力犯罪社区分层 5 折交叉验证分类性能
+</code></pre>
+</div>
+<div class="output display_data">
+<div>
+<style scoped="">
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>K</th>
+      <th>OneHot_RMSE</th>
+      <th>OneHot_SD</th>
+      <th>Dist_RMSE</th>
+      <th>Dist_SD</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>4</td>
+      <td>0.1357</td>
+      <td>0.0121</td>
+      <td>0.1357</td>
+      <td>0.0122</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>6</td>
+      <td>0.1358</td>
+      <td>0.0120</td>
+      <td>0.1360</td>
+      <td>0.0122</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>8</td>
+      <td>0.1355</td>
+      <td>0.0123</td>
+      <td>0.1353</td>
+      <td>0.0121</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="output display_data">
+<div>
+<style scoped="">
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+<table border="1" class="print-shrink-xl dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Model</th>
+      <th>Accuracy</th>
+      <th>Balanced_Acc</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1</th>
+      <th>ROC_AUC_mean</th>
+      <th>ROC_AUC_sd</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Logistic (Unregularized)</td>
+      <td>0.8721 ± 0.0194</td>
+      <td>0.8090 ± 0.0297</td>
+      <td>0.7857 ± 0.0423</td>
+      <td>0.6812 ± 0.0535</td>
+      <td>0.7291 ± 0.0433</td>
+      <td>0.9178</td>
+      <td>0.0220</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Logistic (L2 Ridge)</td>
+      <td>0.8711 ± 0.0248</td>
+      <td>0.7999 ± 0.0402</td>
+      <td>0.7989 ± 0.0503</td>
+      <td>0.6554 ± 0.0732</td>
+      <td>0.7192 ± 0.0593</td>
+      <td>0.9240</td>
+      <td>0.0187</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Logistic (L1 Lasso)</td>
+      <td>0.8761 ± 0.0250</td>
+      <td>0.8078 ± 0.0400</td>
+      <td>0.8077 ± 0.0470</td>
+      <td>0.6693 ± 0.0716</td>
+      <td>0.7313 ± 0.0583</td>
+      <td>0.9219</td>
+      <td>0.0190</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Logistic (ElasticNet)</td>
+      <td>0.8746 ± 0.0247</td>
+      <td>0.8068 ± 0.0368</td>
+      <td>0.8026 ± 0.0520</td>
+      <td>0.6693 ± 0.0629</td>
+      <td>0.7294 ± 0.0556</td>
+      <td>0.9229</td>
+      <td>0.0182</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Gaussian Naive Bayes (Raw)</td>
+      <td>0.8440 ± 0.0211</td>
+      <td>0.8190 ± 0.0338</td>
+      <td>0.6666 ± 0.0348</td>
+      <td>0.7683 ± 0.0632</td>
+      <td>0.7133 ± 0.0430</td>
+      <td>0.8957</td>
+      <td>0.0226</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Gaussian Naive Bayes (PCA-15)</td>
+      <td>0.8250 ± 0.0202</td>
+      <td>0.7310 ± 0.0290</td>
+      <td>0.7003 ± 0.0520</td>
+      <td>0.5406 ± 0.0493</td>
+      <td>0.6097 ± 0.0476</td>
+      <td>0.8846</td>
+      <td>0.0243</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div class="output display_data">
+<p><img src="assets/img_12.png" width="960"></p>
+</div>
+</div>
+<div id="615f6e58" class="cell markdown">
+<h3 id="84-四组样本的描述性差异与-dbscan">8.4 四组样本的描述性差异与
+DBSCAN</h3>
+<p>基于 <code>cluster_assignments.csv</code> 中的 K-Means 分组标签，对各簇的代表性输入特征及目标变量进行描述性统计。各变量均采用归一化数值，分组以原始簇编号标识。</p>
+<table>
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>原始簇编号</th>
+<th>样本数</th>
+<th>人口规模均值</th>
+<th>人口密度均值</th>
+<th>收入中位数的均值</th>
+<th>租金中位数的均值</th>
+<th>目标均值</th>
+<th>目标中位数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>簇 0</td>
+<td>763</td>
+<td>0.0708</td>
+<td>0.1990</td>
+<td>0.1882</td>
+<td>0.2228</td>
+<td>0.3473</td>
+<td>0.2800</td>
+</tr>
+<tr class="even">
+<td>簇 1</td>
+<td>663</td>
+<td>0.0282</td>
+<td>0.1705</td>
+<td>0.3978</td>
+<td>0.3823</td>
+<td>0.1214</td>
+<td>0.0900</td>
+</tr>
+<tr class="odd">
+<td>簇 2</td>
+<td>194</td>
+<td>0.1518</td>
+<td>0.5212</td>
+<td>0.2934</td>
+<td>0.4292</td>
+<td>0.4532</td>
+<td>0.3900</td>
+</tr>
+<tr class="even">
+<td>簇 3</td>
+<td>374</td>
+<td>0.0338</td>
+<td>0.2629</td>
+<td>0.6840</td>
+<td>0.6930</td>
+<td>0.1100</td>
+<td>0.0700</td>
+</tr>
+</tbody>
+</table>
+<p>描述性统计结果表明，簇 2 的人口规模及人口密度均值在四组中最高，簇 3 的收入及租金指标均值相对较高，簇 0 与簇 1 在收入、租金及目标变量均值方面也存在差异。上述统计仅反映当前数据和聚类设置下的组间差异。二维散点图展示 K = 4 的分组投影；由于原图中主成分的社会经济含义缺少完整载荷依据，本文统一采用 PC1、PC2 和簇编号进行描述。</p>
+<p>Kruskal–Wallis 检验结果为 H = 709.27，p = 2.05e-153，提示该历史样本的探索性分组之间目标变量分布存在统计差异。该结果用于描述分组特征，不构成因果关系的证据。</p>
+<p>DBSCAN 实验在 PCA-10 特征空间中采用 eps = 5.5、min_samples = 10 的参数设置，共识别出 87 个噪声点（约 4.36%）。噪声点表示在该参数及特征空间下未被归入密度簇的样本，并不必然属于错误数据或现实异常。由于缺少完整的 DBSCAN 参数搜索记录及逐样本分组标签，本研究仅报告该参数设置下的噪声点结果，暂不评价参数最优性和具体簇数。</p>
+</div>
+<div id="8d8c86dd" class="cell markdown">
+<h3 id="85-加入聚类信息能否改善回归">8.5 聚类特征融合对回归性能的影响</h3>
+<p>在训练折内拟合 PCA 与
+K-Means，将簇标签独热编码或将样本到簇中心的距离加入
+ElasticNet，比较是否能够降低预测误差。基准模型使用原有 100
+个输入特征。</p>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>K / 基准</th>
+<th>独热编码 RMSE</th>
+<th>距离特征 RMSE / 基准 RMSE</th>
+<th>距离特征相对基准改善</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>无聚类特征</td>
+<td>—</td>
+<td>0.135638</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>0.135682</td>
+<td>0.135717</td>
+<td>-0.058%</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>0.135755</td>
+<td>0.136007</td>
+<td>-0.272%</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>0.135505</td>
+<td>0.135314</td>
+<td>+0.239%</td>
+</tr>
+</tbody>
+</table>
+<p>K = 4 和 K = 6 时，加入距离特征后的 RMSE 均未低于基准模型。K = 8 时，距离特征融合取得最低 RMSE，由基准模型的约 0.13564 降至 0.13531，相对降低约 0.24%。独热编码与距离特征的性能差异同样较小；结合折间误差波动及缺少专门的配对检验这一情况，现有结果尚不足以证明聚类特征融合具有稳定且显著的预测收益。</p>
+<p>聚类特征融合实验中的 K 根据回归预测性能进行比较，而第 8.2 节采用轮廓系数评估聚类结构。两种参数评价依据不同，因此 K = 8 的较低回归误差并不意味着其聚类结构具有更好的分离效果。</p>
+</div>
+<div id="f68b6f70" class="cell markdown">
+<h3 id="86-分类结果及-pca-的影响">8.6 分类结果及 PCA 的影响</h3>
+<p>表 4-5 汇总了各分类模型在分层五折交叉验证下的平均评价指标。</p>
+<table>
+<thead>
+<tr class="header">
+<th>模型</th>
+<th style="text-align: right;">Accuracy</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>无惩罚逻辑回归</td>
+<td style="text-align: right;">0.8721</td>
+<td style="text-align: right;">0.7857</td>
+<td style="text-align: right;">0.6812</td>
+<td style="text-align: right;">0.7291</td>
+<td style="text-align: right;">0.9178</td>
+</tr>
+<tr class="even">
+<td>L2 逻辑回归</td>
+<td style="text-align: right;">0.8711</td>
+<td style="text-align: right;">0.7989</td>
+<td style="text-align: right;">0.6554</td>
+<td style="text-align: right;">0.7192</td>
+<td style="text-align: right;">0.9240</td>
+</tr>
+<tr class="odd">
+<td>L1 逻辑回归</td>
+<td style="text-align: right;">0.8761</td>
+<td style="text-align: right;">0.8077</td>
+<td style="text-align: right;">0.6693</td>
+<td style="text-align: right;">0.7313</td>
+<td style="text-align: right;">0.9219</td>
+</tr>
+<tr class="even">
+<td>ElasticNet 逻辑回归</td>
+<td style="text-align: right;">0.8746</td>
+<td style="text-align: right;">0.8026</td>
+<td style="text-align: right;">0.6693</td>
+<td style="text-align: right;">0.7294</td>
+<td style="text-align: right;">0.9229</td>
+</tr>
+<tr class="odd">
+<td>原始高斯朴素贝叶斯</td>
+<td style="text-align: right;">0.8440</td>
+<td style="text-align: right;">0.6666</td>
+<td style="text-align: right;">0.7683</td>
+<td style="text-align: right;">0.7133</td>
+<td style="text-align: right;">0.8957</td>
+</tr>
+<tr class="even">
+<td>PCA-15 高斯朴素贝叶斯</td>
+<td style="text-align: right;">0.8250</td>
+<td style="text-align: right;">0.7003</td>
+<td style="text-align: right;">0.5406</td>
+<td style="text-align: right;">0.6097</td>
+<td style="text-align: right;">0.8846</td>
+</tr>
+</tbody>
+</table>
+<ul><li>L2 逻辑回归的 AUC 最高，为 0.9240，表明其在本次验证中具有较好的总体区分能力，召回率为 0.6554。</li><li>原始高斯朴素贝叶斯的召回率为 0.7683，高于 L2 逻辑回归，但精确率相对较低，为 0.6666，表明当前分类阈值下正类识别能力与预测精确度之间存在权衡。</li><li>L1 逻辑回归的 F1 达到 0.7313，为各对比模型中的最高值，反映出不同评价指标下的模型表现存在差异。</li><li>采用 PCA-15 后，高斯朴素贝叶斯的 AUC 由 0.8957 降至 0.8846，召回率由 0.7683 降至 0.5406。降维可能损失部分有助于分类的信息，且主成分之间不相关并不等同于给定类别条件下相互独立；现有结果尚不足以确定性能下降的具体原因。</li></ul>
+<p>ROC 图例中的 AUC 为各验证折 AUC 的均值及标准差，所示曲线对应汇总折外预测的 ROC 曲线，两者所采用的统计口径不同。分类模型的性能对比以表 4-5 所列折均指标为准。</p>
+<p>现有实验记录包含分类汇总指标和 ROC 曲线数据，但未保存完整的逐样本预测标签，因此无法由折均精确率和召回率准确重建混淆矩阵。后续可在保存逐样本折外预测的基础上，进一步分析各类别的误判情况。</p>
+<p><br></p>
+</div>
+<div id="a356ef34" class="cell markdown">
+<h2 id="9-总结与不足">9. 结论与研究局限</h2>
+<h3 id="主要发现">主要研究结论</h3>
+<ol><li><strong>数据质量与特征选择：</strong>22 个 LEMAS 警务变量集中缺失，完整组与缺失组存在明显的特征分布差异。根据特征组合实验，最终选取 99 个普查特征与 1 个调查指示变量；A2 的随机五折 RMSE 为 0.13564，相较仅使用普查特征的方案略有降低。</li><li><strong>回归模型与跨州验证：</strong>Lasso(min) 与 ElasticNet 在随机五折交叉验证中的 RMSE 均约为 0.1356，预测性能较为接近。Lasso 1-SE 在本次跨州五折交叉验证中取得最低 RMSE（0.1468），并在完整样本拟合中仅保留 11 个特征。模型选择应综合考虑预测误差、验证设置与模型复杂度。</li><li><strong>特征稳定性与残差诊断：</strong>多重共线性诊断为引入正则化方法提供依据，Bootstrap 分析进一步描述了特征选择及系数估计的稳定性。平方根变换使原尺度 RMSE 降至 0.1340，并将负值预测数量降至 0，但预测上界越界和异方差等问题仍然存在。</li><li><strong>降维、聚类与分类：</strong>在所考察的聚类数量中，K = 3 的轮廓系数最高，而 K = 4 用于原有分组的描述性分析。聚类距离特征融合的最佳方案相较基准回归的 RMSE 仅降低约 0.24%。分类模型在不同评价指标下具有不同表现，PCA-15 未改善高斯朴素贝叶斯的分类性能。</li></ol>
+<h3 id="局限与后续思考">局限与后续思考</h3>
+<ol>
+<li><strong>横截面历史观测数据的推断边界：</strong>本数据集整合自 1990 年人口普查、1990 年 LEMAS 调查及 1995 年 FBI 统计报告，属于历史横截面观测数据。所有回归系数与特征重要性仅反映该时期社区层面的统计关联，不能直接推断因果关系，也不宜直接外推至当代社区或个体层面。</li>
+<li><strong>目标变量归一化截尾与残差结构：</strong>目标变量 <code>ViolentCrimesPerPop</code> 经归一化后限定于 [0, 1] 区间，且在右端存在 44 个取值为 1.00 的截尾样本。尽管平方根变换消除了负值预测并显著降低了 BP 检验统计量，但上界越界（8 个预测值大于 1）以及残差异方差、非正态性仍未完全消除；后续可进一步探索 Beta 回归、删失回归（Tobit）或加权/广义线性模型。</li>
+<li><strong>警务变量高比例块状缺失：</strong>22 个 LEMAS 警务调查变量在 84.00% 的社区中同步缺失，且缺失组与完整组在人口规模与犯罪率上存在明显结构差异（非随机缺失）。全样本主模型仅能保留调查指示变量 <code>has_lemas_survey</code>，警务特征的独立作用只能在 319 个完整子样本中有限评估，结论不宜泛化至全部社区。</li>
+<li><strong>模型形式与空间相关性限制：</strong>本文主线聚焦线性与正则化线性模型，虽兼顾了高维共线性控制与可解释性，但未显式刻画特征间的高阶非线性交互或社区层面的空间自相关；跨州五折验证相比随机五折的误差上升，也提示区域异质性值得在后续结合混合效应模型或空间回归进一步建模。</li>
+<li><strong>无监督聚类与分类阈值的统计设定：</strong>K-Means 与 DBSCAN 均建立在 PCA 降维空间上，簇结构受距离度量与参数选择影响；二分类任务采用样本上四分位数（Q<sub>75</sub> = 0.33）划分高发社区，属于基于历史样本分布的统计界定，而非现实警务预警阈值。</li>
+</ol>
+<h3 id="数据与结果说明">数据与结果说明</h3>
+<ul>
+<li><strong>数据来源：</strong>UCI Machine Learning Repository — <em>Communities and Crime</em>（共 1,994 个社区、46 个州，原始数据 128 列，含 5 个标识/分组字段、122 个候选预测特征及 1 个归一化目标变量）。</li>
+<li><strong>口径一致性与可复现性：</strong>全文所有交叉验证均固定随机种子（<code>SEED = 42</code>），缺失值填补、标准化、PCA 与目标变换等预处理步骤均封装于各验证折的 <code>Pipeline</code> 内执行以防止数据泄漏；模型对比以随机五折、跨州五折及嵌套交叉验证折均指标为准，检验 p 值均以科学计数法呈现原始统计精度。</li>
+</ul>
+</div>
+</body>
+</html>

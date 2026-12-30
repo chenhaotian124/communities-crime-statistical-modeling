@@ -1,0 +1,30 @@
+{
+  "ridge_alpha_min": 25.11886431509582,
+  "ridge_alpha_1se": 1995.262314968883,
+  "lasso_alpha_min": 0.0002738419634264361,
+  "lasso_alpha_1se": 0.01539926526059492,
+  "en_alpha_min": 0.00035027994053095216,
+  "en_l1_ratio_min": 0.8,
+  "pcr_best_k": 90,
+  "huber_alpha": 56.23413251903491,
+  "nested_cv": {
+    "Ridge": {
+      "nested_rmse_mean": 0.1359530236875102,
+      "nested_rmse_sd": 0.012220626577563499,
+      "nested_r2_mean": 0.656504211038486,
+      "nested_r2_sd": 0.03006340115625729
+    },
+    "Lasso": {
+      "nested_rmse_mean": 0.135804949675969,
+      "nested_rmse_sd": 0.012166811908699069,
+      "nested_r2_mean": 0.6572400714520619,
+      "nested_r2_sd": 0.030062934737230294
+    },
+    "ElasticNet": {
+      "nested_rmse_mean": 0.13587386354066702,
+      "nested_rmse_sd": 0.012187236675662657,
+      "nested_r2_mean": 0.6569042404288954,
+      "nested_r2_sd": 0.029937388045387852
+    }
+  }
+}

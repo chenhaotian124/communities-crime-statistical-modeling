@@ -1,0 +1,112 @@
+{
+  "n_samples": 1994,
+  "n_total_cols": 128,
+  "n_predictors": 122,
+  "n_lemas_missing_cols": 22,
+  "n_census_cols": 100,
+  "n_lemas_observed_rows": 319,
+  "n_lemas_missing_rows": 1675,
+  "n_states": 46,
+  "target_stats": {
+    "mean": 0.238,
+    "sd": 0.233,
+    "median": 0.15,
+    "skew": 1.5226,
+    "kurt": 1.8333,
+    "exact_zero_count": 10,
+    "exact_one_count": 44,
+    "yj_lambda": -3.6024,
+    "yj_skew": 0.2596
+  },
+  "multicollinearity": {
+    "pairs_gt_095": 23,
+    "pairs_gt_090": 49,
+    "pairs_gt_080": 127,
+    "cond_num_X": 199.94,
+    "cond_num_XtX": 39977.83,
+    "vif_gt_10": 65,
+    "vif_gt_50": 30,
+    "vif_gt_100": 22,
+    "vif_median": 22.04,
+    "vif_max": 1037.39
+  },
+  "missing_tests": [
+    {
+      "variable": "population",
+      "observed_mean": 0.2293,
+      "observed_median": 0.14,
+      "missing_mean": 0.0249,
+      "missing_median": 0.02,
+      "mannwhitney_p": 2.2620197902343814e-149,
+      "welch_t": 14.991,
+      "welch_p": 7.209061083261993e-39,
+      "cohen_d": 1.177
+    },
+    {
+      "variable": "numbUrban",
+      "observed_mean": 0.2412,
+      "observed_median": 0.15,
+      "missing_mean": 0.0303,
+      "missing_median": 0.02,
+      "mannwhitney_p": 1.1289428010659406e-152,
+      "welch_t": 15.69,
+      "welch_p": 1.3792395691099451e-41,
+      "cohen_d": 1.229
+    },
+    {
+      "variable": "ViolentCrimesPerPop",
+      "observed_mean": 0.4412,
+      "observed_median": 0.39,
+      "missing_mean": 0.1993,
+      "missing_median": 0.13,
+      "mannwhitney_p": 2.0589136702446046e-58,
+      "welch_t": 14.896,
+      "welch_p": 5.9352890118783996e-40,
+      "cohen_d": 1.0
+    },
+    {
+      "variable": "medIncome",
+      "observed_mean": 0.3051,
+      "observed_median": 0.26,
+      "missing_mean": 0.3718,
+      "missing_median": 0.33,
+      "mannwhitney_p": 1.205851836554134e-05,
+      "welch_t": -6.57,
+      "welch_p": 1.1138170481559291e-10,
+      "cohen_d": -0.354
+    },
+    {
+      "variable": "PctPopUnderPov",
+      "observed_mean": 0.3952,
+      "observed_median": 0.4,
+      "missing_mean": 0.2855,
+      "missing_median": 0.21,
+      "mannwhitney_p": 5.807630670876491e-22,
+      "welch_t": 8.796,
+      "welch_p": 2.3834930095449612e-17,
+      "cohen_d": 0.511
+    },
+    {
+      "variable": "PctKids2Par",
+      "observed_mean": 0.4661,
+      "observed_median": 0.48,
+      "missing_mean": 0.6501,
+      "missing_median": 0.67,
+      "mannwhitney_p": 2.740403845014047e-44,
+      "welch_t": -14.807,
+      "welch_p": 2.066723992670985e-40,
+      "cohen_d": -0.923
+    },
+    {
+      "variable": "PopDens",
+      "observed_mean": 0.3533,
+      "observed_median": 0.26,
+      "missing_mean": 0.2099,
+      "missing_median": 0.16,
+      "mannwhitney_p": 1.4291515035241198e-32,
+      "welch_t": 9.635,
+      "welch_p": 8.043085691578447e-20,
+      "cohen_d": 0.648
+    }
+  ]
+}

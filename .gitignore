@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# macOS / OS
+.DS_Store
+._*
+Thumbs.db
+
+# Archives / local drafts
+*.zip
+*.docx
+*.doc
+*.pdf
