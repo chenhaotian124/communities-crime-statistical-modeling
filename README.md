@@ -1,10 +1,10 @@
 # Communities and Crime: Statistical Modeling, Feature Stability & Cross-State Validation
 
-**多源高维社会经济特征下的社区暴力犯罪率统计建模、特征稳定性与跨州验证**
+**English** | [简体中文](README_zh.md)
 
 An end-to-end, leak-free statistical modeling and diagnostic study on the UCI *Communities and Crime* dataset (`n = 1,994` communities across `46` US states, `128` raw attributes integrating the 1990 US Census, 1990 LEMAS police survey, and 1995 FBI UCR).
 
-> **Interactive HTML Report**: Available in [`docs/index.html`](docs/index.html) (ready for GitHub Pages via `Settings → Pages → Branch: main /docs`).
+> **Interactive HTML Report**: View online via GitHub Pages at **[https://153469.github.io/communities-crime-statistical-modeling/](https://153469.github.io/communities-crime-statistical-modeling/)** (source in [`docs/index.html`](docs/index.html)).
 
 ---
 
@@ -42,12 +42,14 @@ An end-to-end, leak-free statistical modeling and diagnostic study on the UCI *C
 
 ```text
 communities-crime-statistical-modeling/
-├── README.md
+├── README.md                       # English README
+├── README_zh.md                    # Simplified Chinese README
 ├── LICENSE
 ├── requirements.txt
 ├── .gitignore
 ├── docs/
-│   └── index.html                  # Self-contained HTML statistical analysis report
+│   ├── index.html                  # Interactive HTML statistical analysis report (GitHub Pages)
+│   └── assets/                     # Report figures (img_01.png ~ img_12.png)
 ├── scripts/
 │   ├── 01_data_audit.py            # Missingness tests, target audit, VIF & condition number
 │   ├── 02_core_modeling.py         # Regularized regression, Random/Nested/GroupKFold CV, ablations & paired tests
