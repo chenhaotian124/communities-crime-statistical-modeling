@@ -19,7 +19,12 @@
 </p>
 
 <p>
-  <strong>English</strong> &nbsp;|&nbsp; <a href="README_zh.md">简体中文</a>
+  <a href="README.md">
+    <img src="https://img.shields.io/badge/English-Current-1E293B?style=flat-square&logo=googletranslate&logoColor=white" alt="English" />
+  </a>
+  <a href="README_zh.md">
+    <img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-%E5%88%87%E6%8D%A2%E4%B8%AD%E6%96%87-2563EB?style=flat-square&logo=googletranslate&logoColor=white" alt="简体中文" />
+  </a>
 </p>
 
 <p>
