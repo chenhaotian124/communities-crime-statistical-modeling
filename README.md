@@ -1,6 +1,38 @@
-# Communities and Crime: Statistical Modeling, Feature Stability & Cross-State Validation
+<div align="center">
 
-**English** | [简体中文](README_zh.md)
+<h1>Communities and Crime</h1>
+<h3>Statistical Modeling, Feature Stability &amp; Cross-State Validation</h3>
+
+<p>
+  <a href="https://153469.github.io/communities-crime-statistical-modeling/">
+    <img src="https://img.shields.io/badge/Interactive_Report-GitHub_Pages-0F766E?style=flat-square&logo=githubpages&logoColor=white" alt="Interactive HTML Report" />
+  </a>
+  <a href="https://doi.org/10.24432/C53W3X">
+    <img src="https://img.shields.io/badge/Dataset-UCI_Communities_%26_Crime-1D4ED8?style=flat-square&logo=readthedocs&logoColor=white" alt="UCI Dataset" />
+  </a>
+  <a href="requirements.txt">
+    <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.9+" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License" />
+  </a>
+</p>
+
+<p>
+  <strong>English</strong> &nbsp;|&nbsp; <a href="README_zh.md">简体中文</a>
+</p>
+
+<p>
+  <a href="#key-highlights--findings">Key Findings</a> &middot;
+  <a href="#selected-visual-outputs">Visual Outputs</a> &middot;
+  <a href="#repository-structure">Structure</a> &middot;
+  <a href="#reproduction">Reproduction</a> &middot;
+  <a href="#methodological-boundaries">Methodology</a>
+</p>
+
+</div>
+
+---
 
 An end-to-end, leak-free statistical modeling and diagnostic study on the UCI *Communities and Crime* dataset (`n = 1,994` communities across `46` US states, `128` raw attributes integrating the 1990 US Census, 1990 LEMAS police survey, and 1995 FBI UCR).
 

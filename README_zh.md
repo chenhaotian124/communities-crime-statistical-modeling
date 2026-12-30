@@ -1,6 +1,38 @@
-# 多源高维社会经济特征下的社区暴力犯罪率统计建模、特征稳定性与跨州验证
+<div align="center">
 
-[English](README.md) | **简体中文**
+<h1>社区暴力犯罪率统计建模研究</h1>
+<h3>多源高维社会经济特征下的统计建模、特征稳定性与跨州验证</h3>
+
+<p>
+  <a href="https://153469.github.io/communities-crime-statistical-modeling/">
+    <img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BA%A4%E4%BA%92%E6%8A%A5%E5%91%8A-GitHub_Pages-0F766E?style=flat-square&logo=githubpages&logoColor=white" alt="在线交互式 HTML 报告" />
+  </a>
+  <a href="https://doi.org/10.24432/C53W3X">
+    <img src="https://img.shields.io/badge/%E6%95%B0%E6%8D%AE%E9%9B%86-UCI_Communities_%26_Crime-1D4ED8?style=flat-square&logo=readthedocs&logoColor=white" alt="UCI 数据集" />
+  </a>
+  <a href="requirements.txt">
+    <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.9+" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/%E5%BC%80%E6%BA%90%E5%8D%8F%E8%AE%AE-MIT-475569?style=flat-square" alt="MIT 开源协议" />
+  </a>
+</p>
+
+<p>
+  <a href="README.md">English</a> &nbsp;|&nbsp; <strong>简体中文</strong>
+</p>
+
+<p>
+  <a href="#核心亮点与主要定量结论">核心结论</a> &middot;
+  <a href="#精选可视化成果">可视化成果</a> &middot;
+  <a href="#仓库目录结构">目录结构</a> &middot;
+  <a href="#一键复现">一键复现</a> &middot;
+  <a href="#方法学边界声明">方法学边界</a>
+</p>
+
+</div>
+
+---
 
 基于 UCI *Communities and Crime* 数据集（涵盖美国 `46` 个州共 `n = 1,994` 个社区、`128` 个原始属性，融合 1990 年美国人口普查、1990 年 LEMAS 警务调查与 1995 年 FBI UCR 犯罪统计数据）开展的端到端、无数据泄漏的统计建模与深度诊断研究。
 
