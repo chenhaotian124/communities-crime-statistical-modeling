@@ -4,7 +4,7 @@
 <h3>Statistical Modeling, Feature Stability &amp; Cross-State Validation</h3>
 
 <p>
-  <a href="https://153469.github.io/communities-crime-statistical-modeling/">
+  <a href="https://chenhaotian124.github.io/communities-crime-statistical-modeling/">
     <img src="https://img.shields.io/badge/Interactive_Report-GitHub_Pages-0F766E?style=flat-square&logo=githubpages&logoColor=white" alt="Interactive HTML Report" />
   </a>
   <a href="https://doi.org/10.24432/C53W3X">
@@ -41,7 +41,7 @@
 
 An end-to-end, leak-free statistical modeling and diagnostic study on the UCI *Communities and Crime* dataset (`n = 1,994` communities across `46` US states, `128` raw attributes integrating the 1990 US Census, 1990 LEMAS police survey, and 1995 FBI UCR).
 
-> **Interactive HTML Report**: View online via GitHub Pages at **[https://153469.github.io/communities-crime-statistical-modeling/](https://153469.github.io/communities-crime-statistical-modeling/)** (source in [`docs/index.html`](docs/index.html)).
+> **Interactive HTML Report**: View online via GitHub Pages at **[https://chenhaotian124.github.io/communities-crime-statistical-modeling/](https://chenhaotian124.github.io/communities-crime-statistical-modeling/)** (source in [`docs/index.html`](docs/index.html)).
 
 ---
 

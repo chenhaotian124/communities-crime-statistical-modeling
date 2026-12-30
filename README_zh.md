@@ -4,7 +4,7 @@
 <h3>多源高维社会经济特征下的统计建模、特征稳定性与跨州验证</h3>
 
 <p>
-  <a href="https://153469.github.io/communities-crime-statistical-modeling/">
+  <a href="https://chenhaotian124.github.io/communities-crime-statistical-modeling/">
     <img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BA%A4%E4%BA%92%E6%8A%A5%E5%91%8A-GitHub_Pages-0F766E?style=flat-square&logo=githubpages&logoColor=white" alt="在线交互式 HTML 报告" />
   </a>
   <a href="https://doi.org/10.24432/C53W3X">
@@ -41,7 +41,7 @@
 
 基于 UCI *Communities and Crime* 数据集（涵盖美国 `46` 个州共 `n = 1,994` 个社区、`128` 个原始属性，融合 1990 年美国人口普查、1990 年 LEMAS 警务调查与 1995 年 FBI UCR 犯罪统计数据）开展的端到端、无数据泄漏的统计建模与深度诊断研究。
 
-> **在线交互式 HTML 报告**：可直接通过 GitHub Pages 浏览 **[https://153469.github.io/communities-crime-statistical-modeling/](https://153469.github.io/communities-crime-statistical-modeling/)**（源文件位于 [`docs/index.html`](docs/index.html)）。
+> **在线交互式 HTML 报告**：可直接通过 GitHub Pages 浏览 **[https://chenhaotian124.github.io/communities-crime-statistical-modeling/](https://chenhaotian124.github.io/communities-crime-statistical-modeling/)**（源文件位于 [`docs/index.html`](docs/index.html)）。
 
 ---
 
